@@ -1,6 +1,7 @@
 package cn.mengxin.tntrun;
 
 import cn.mengxin.ui.GameUi;
+import cn.mengxin.ui.RoundControls;
 import cn.mengxin.ui.Stats;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -72,6 +73,7 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
     public State state = State.WAITING;
 
     public final Set<UUID> players = new LinkedHashSet<>();
+    private Set<UUID> round = Set.of();
     public BukkitTask countdownTask;
     public BukkitTask tickTask;
     public BukkitTask resetTask;
@@ -443,19 +445,6 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
     p.getInventory().setItem(0, feather);
   }
 
-  private void giveLeaveItem(Player p, int slot) {
-    ItemStack item = new ItemStack(Material.BARRIER);
-    ItemMeta meta = item.getItemMeta();
-    if (meta != null) {
-      meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', "&c✖ 退出游戏 &7(右键)"));
-      meta.setLore(
-          java.util.Collections.singletonList(
-              ChatColor.translateAlternateColorCodes('&', "&7点击返回大厅")));
-      item.setItemMeta(meta);
-    }
-    p.getInventory().setItem(slot, item);
-  }
-
   private void teleportLobby(Player p) {
     Location l = lobby;
     if (l == null || l.getWorld() == null) return;
@@ -487,7 +476,7 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
         lines.add("");
         lines.add("&7别停下，方块会塌");
         lines.add("&7羽毛右键 = 二段跳");
-        lines.add("&7屏障右键 = 退出游戏");
+        lines.add("&7右键屏障  &f退出队列");
         barTitle = "&a等待全员准备 &f" + a.players.size() + "&7/&f" + maxPlayers;
         progress = Math.min(1.0, a.players.size() / (double) Math.max(1, maxPlayers));
         barColor = BarColor.GREEN;
@@ -498,7 +487,7 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
         lines.add("&7玩家: &b" + a.players.size());
         lines.add("");
         lines.add("&7准备好，别掉下去！");
-        lines.add("&7屏障右键 = 退出游戏");
+        lines.add("&7右键屏障  &f退出队列");
         barTitle = "&e游戏将在 &6" + Math.max(0, a.countdown) + " &e秒后开始";
         progress =
             countdownSeconds <= 0
@@ -513,7 +502,7 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
         lines.add("");
         lines.add("&7别停下，脚下会塌");
         lines.add("&7羽毛右键 = 二段跳");
-        lines.add("&7屏障右键 = 退出游戏");
+        lines.add("&f/leave  &7退出比赛");
         barTitle = "&c存活玩家 &f" + a.players.size() + "&7/&f" + total;
         progress =
             total <= 0 ? 1.0 : Math.max(0.0, Math.min(1.0, a.players.size() / (double) total));
@@ -580,7 +569,7 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
     a.players.add(p.getUniqueId());
     resetPlayer(p);
     giveJumpItem(p);
-    giveLeaveItem(p, 8);
+    RoundControls.giveExit(p);
     int idx = a.players.size() - 1;
     p.teleport(spawnFor(a, idx));
     broadcast(
@@ -666,6 +655,7 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
   }
 
   private void startGame(Arena a) {
+    a.round = Set.copyOf(a.players);
     a.state = State.RUNNING;
     a.countdown = 0;
     a.startCount = a.players.size();
@@ -674,9 +664,10 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
     for (int i = 0; i < list.size(); i++) {
       Player p = Bukkit.getPlayer(list.get(i));
       if (p == null) continue;
+      RoundControls.finishWaiting(p);
       resetPlayer(p);
+      p.getInventory().setHeldItemSlot(0);
       giveJumpItem(p);
-      giveLeaveItem(p, 8);
       stats.addGame(p.getUniqueId(), p.getName());
       p.teleport(spawnFor(a, i));
       p.sendTitle(color("&c&l跑！"), color("&f别让脚下的方块塌掉"), 5, 40, 10);
@@ -834,12 +825,10 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
                   }
                   a.players.clear();
                   restoreArena(a);
-                  a.state = a.enabled ? State.WAITING : State.WAITING;
+                  a.state = State.WAITING;
                   a.resetTask = null;
-                  for (Player op : Bukkit.getOnlinePlayers()) {
-                    if (!a.players.contains(op.getUniqueId())) continue;
-                    msg(op, P + "&a场地已自动重置，可以再次加入！&7(/tntrun join " + a.id + ")");
-                  }
+                  RoundControls.results(a.round, "tntrun", a.id);
+                  a.round = Set.of();
                   getLogger().info("天坑竞技场 " + a.id + " 已重置为等待状态");
                 },
                 delayTicks);
@@ -938,9 +927,9 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
       return;
 
     ItemStack handItem = e.getItem();
-    if (handItem != null && handItem.getType() == Material.BARRIER) {
+    if (RoundControls.isExit(handItem)) {
       e.setCancelled(true);
-      leaveArena(p, false);
+      if (a.state == State.WAITING || a.state == State.STARTING) leaveArena(p, false);
       return;
     }
     if (!doubleJumpEnabled || a.state != State.RUNNING) return;
@@ -1019,7 +1008,17 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
             msg(sender, P + "&c该命令只能由玩家执行。");
             return true;
           }
-          leaveArena((Player) sender, false);
+          Player p = (Player) sender;
+          Arena current = byPlayer(p);
+          if (current != null && current.state == State.RUNNING) {
+            // Return both runners before the next network tick takes its movement baseline.
+            // A synchronous teleport in the command handler can be compared to the arena.
+            Bukkit.getScheduler().runTask(this, () -> {
+              if (p.isOnline() && byPlayer(p) == current) leaveArena(p, false);
+            });
+          } else {
+            leaveArena(p, false);
+          }
           return true;
         }
       case "list":
@@ -1305,7 +1304,8 @@ public class MengXinTntRun extends JavaPlugin implements Listener, CommandExecut
     s.sendMessage(color("&f/tntrun top [wins|games|streak] &7- 查看排行榜"));
     s.sendMessage(
         color(
-            "&7管理员: &f/tntrun setlobby | create <id> [名称] | setspawn <id> | setpos1 <id> | setpos2 <id> | enable <id> | disable <id> | del <id> | reload"));
+            "&7管理员: &f/tntrun setlobby | create <id> [名称] | setspawn <id> | setpos1 <id> | setpos2"
+                + " <id> | enable <id> | disable <id> | del <id> | reload"));
   }
 
   private void msg(CommandSender s, String text) {

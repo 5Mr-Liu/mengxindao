@@ -1,6 +1,7 @@
 package cn.mengxin.pvp;
 
 import cn.mengxin.ui.GameUi;
+import cn.mengxin.ui.RoundControls;
 import cn.mengxin.ui.Stats;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -81,6 +82,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     public State state = State.WAITING;
 
     public final Set<UUID> players = new LinkedHashSet<>();
+    private Set<UUID> round = Set.of();
     private final Set<Arrow> duelArrows = new LinkedHashSet<>();
     public final Set<UUID> spectators = new LinkedHashSet<>();
     public BukkitTask countdownTask;
@@ -476,7 +478,6 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
       p.getInventory().setLeggings(new ItemStack(Material.IRON_LEGGINGS));
       p.getInventory().setBoots(new ItemStack(Material.IRON_BOOTS));
     }
-    giveLeaveItem(p, 7);
   }
 
   private ItemStack enchanted(Material m, Enchantment ench, int level) {
@@ -597,17 +598,6 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     return item;
   }
 
-  private void giveLeaveItem(Player p, int slot) {
-    ItemStack item = new ItemStack(Material.BARRIER);
-    ItemMeta meta = item.getItemMeta();
-    if (meta != null) {
-      meta.setDisplayName(GameUi.color("&c✖ 退出游戏 &7(右键)"));
-      meta.setLore(java.util.Collections.singletonList(GameUi.color("&7点击返回大厅")));
-      item.setItemMeta(meta);
-    }
-    p.getInventory().setItem(slot, item);
-  }
-
   private void teleportLobby(Player p) {
     Location l = lobby;
     if (l == null || l.getWorld() == null) return;
@@ -641,7 +631,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     Location center = a.spawnA.clone().add(a.spawnB.clone()).multiply(0.5);
     center.setY(Math.max(a.spawnA.getY(), a.spawnB.getY()) + 5);
     p.teleport(center);
-    giveLeaveItem(p, 8);
+    RoundControls.giveExit(p);
     msg(p, P + "&a你正在观战 &c" + ChatColor.stripColor(color(a.mapName)) + "&a，输入 &f/pvp leave &a退出。");
   }
 
@@ -680,7 +670,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
         lines.add("");
         lines.add("&7制式铁装 · 剑 · 弓 · 金苹果");
         lines.add("&7双方准备后 5 秒开战");
-        lines.add("&7屏障右键 = 退出队列");
+        lines.add("&7右键屏障  &f退出队列");
         barTitle = "&a等待双方准备 &f" + a.players.size() + "&7/&f2";
         progress = Math.min(1.0, a.players.size() / 2.0);
         barColor = BarColor.GREEN;
@@ -689,7 +679,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
         lines.add("&7倒计时: &e" + Math.max(0, a.countdown) + " &7秒");
         lines.add("");
         lines.add("&7准备战斗！");
-        lines.add("&7屏障右键 = 退出决斗");
+        lines.add("&7右键屏障  &f退出队列");
         barTitle = "&e" + Math.max(0, a.countdown) + " 秒后开战";
         progress =
             countdownSeconds <= 0
@@ -701,7 +691,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
         lines.add("&7对手: &c" + opponentName(a, null));
         lines.add("");
         lines.add("&7击败对手即可获胜");
-        lines.add("&7屏障右键 = 认输离场");
+        lines.add("&f/leave  &7认输离场");
         barTitle = "&c决斗中 &f" + names(a) + " &7VS &f" + names2(a);
         progress = 1.0;
         barColor = BarColor.RED;
@@ -835,7 +825,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     GameUi.clearSidebar(p, "mxlobby");
     a.players.add(p.getUniqueId());
     resetPlayer(p);
-    giveLeaveItem(p, 8);
+    RoundControls.giveExit(p);
     p.playSound(p.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1.4f);
     openKitGui(p);
     if (a.players.size() < 2) {
@@ -930,6 +920,7 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
   }
 
   private void startMatch(Arena a) {
+    a.round = Set.copyOf(a.players);
     a.state = State.RUNNING;
     List<UUID> list = new ArrayList<>(a.players);
     Player p1 = Bukkit.getPlayer(list.get(0));
@@ -939,9 +930,10 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     for (int i = 0; i < 2; i++) {
       Player p = players[i];
       if (p == null) continue;
-      p.closeInventory();
+      RoundControls.finishWaiting(p);
       stats.addGame(p.getUniqueId(), p.getName());
       resetPlayer(p);
+      p.getInventory().setHeldItemSlot(0);
       giveKit(p);
       p.teleport(spots[i].clone());
       p.sendTitle(color("&c&l决斗开始！"), color("&f击败你的对手"), 5, 40, 10);
@@ -1050,7 +1042,8 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
                   clearSpectators(a);
                   restoreArena(a);
                   a.state = State.WAITING;
-                  broadcast(a, color(P + "&a决斗场已重置，可以再次挑战！&f(/pvp join " + a.id + ")"));
+                  RoundControls.results(a.round, "pvp", a.id);
+                  a.round = Set.of();
                   getLogger().info("PVP 竞技场 " + a.id + " 已重置为等待状态");
                 },
                 delayTicks);
@@ -1168,9 +1161,15 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     Player p = e.getPlayer();
     if (e.getAction() == Action.RIGHT_CLICK_AIR || e.getAction() == Action.RIGHT_CLICK_BLOCK) {
       ItemStack hand = e.getItem();
-      if (hand != null && hand.getType() == Material.BARRIER && byPlayer(p) != null) {
+      if (RoundControls.isExit(hand)) {
         e.setCancelled(true);
-        leaveArena(p, false);
+        if (spectateArena(p) != null) leaveSpectate(p);
+        else {
+          Arena current = byPlayer(p);
+          if (current != null
+              && (current.state == State.WAITING || current.state == State.STARTING))
+            leaveArena(p, false);
+        }
         return;
       }
     }
@@ -1718,7 +1717,8 @@ public class MengXinPvP extends JavaPlugin implements Listener, CommandExecutor 
     s.sendMessage(color("&f/pvp top [wins|kills|games|kd|streak] &7- 查看排行榜"));
     s.sendMessage(
         color(
-            "&7管理员: &f/pvp setlobby | create <id> [名称] | setspawn1 <id> | setspawn2 <id> | setpos1 <id> | setpos2 <id> | enable <id> | disable <id> | del <id> | reload"));
+            "&7管理员: &f/pvp setlobby | create <id> [名称] | setspawn1 <id> | setspawn2 <id> | setpos1"
+                + " <id> | setpos2 <id> | enable <id> | disable <id> | del <id> | reload"));
   }
 
   private void msg(CommandSender s, String text) {

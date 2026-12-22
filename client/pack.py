@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 BASE = Path(__file__).resolve().parent
 DIST = BASE.parent / "dist/client"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 BINGO = "bingo-2.9.6+mc1.20.1.jar"
 
 

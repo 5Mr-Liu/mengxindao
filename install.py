@@ -9,12 +9,12 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZipFile, is_zipfile
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 ARCHIVE = f"Mengxindao-{VERSION}-linux-x86_64.zip"
 URL = f"https://github.com/5Mr-Liu/mengxindao/releases/download/v{VERSION}/{ARCHIVE}"
-SHA256 = "a5822b27c27328f2fa4506dced6f768912151611540756cbc69a3b428eff3a62"
+SHA256 = "f57d712c8101f0bc12a144921449954fe295d63346156384d584f2bc40f71f0d"
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
         if not shutil.which(program):
             sys.exit(f"Install {program} first.")
     args = sys.argv[1:]
-    if "--accept-eula" not in args and "--help" not in args and "-h" not in args:
+    if not {"--accept-eula", "--verify-only", "--help", "-h"}.intersection(args):
         print("Read the Minecraft EULA at https://aka.ms/MinecraftEULA")
         if not sys.stdin.isatty() or input(
             "Do you accept it for this installation? [y/N] "
@@ -38,28 +38,32 @@ def main():
     os.umask(0o077)
     with TemporaryDirectory(prefix="mengxindao-") as work:
         archive = Path(work) / ARCHIVE
-        print(f"Downloading Mengxindao {VERSION}", flush=True)
-        subprocess.run(
-            [
-                "curl",
-                "-fsSL",
-                "--proto",
-                "=https",
-                "--proto-redir",
-                "=https",
-                "--retry",
-                "3",
-                "--retry-all-errors",
-                "--connect-timeout",
-                "25",
-                "--max-time",
-                "300",
-                "-o",
-                archive,
-                URL,
-            ],
-            check=True,
-        )
+        if is_zipfile(sys.argv[0]):
+            with ZipFile(sys.argv[0]) as installer:
+                archive.write_bytes(installer.read(ARCHIVE))
+        else:
+            print(f"Downloading Mengxindao {VERSION}", flush=True)
+            subprocess.run(
+                [
+                    "curl",
+                    "-fsSL",
+                    "--proto",
+                    "=https",
+                    "--proto-redir",
+                    "=https",
+                    "--retry",
+                    "3",
+                    "--retry-all-errors",
+                    "--connect-timeout",
+                    "25",
+                    "--max-time",
+                    "300",
+                    "-o",
+                    archive,
+                    URL,
+                ],
+                check=True,
+            )
         if hashlib.sha256(archive.read_bytes()).hexdigest() != SHA256:
             sys.exit("Release checksum mismatch. No installer was run.")
         with ZipFile(archive) as package:

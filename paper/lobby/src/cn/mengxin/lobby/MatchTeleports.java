@@ -31,8 +31,13 @@ final class MatchTeleports implements Listener {
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void teleported(PlayerTeleportEvent event) {
     UUID id = event.getPlayer().getUniqueId();
-    expected.remove(id);
+    Arrival previous = expected.remove(id);
     Location to = event.getTo(), from = event.getFrom();
+    // A second plugin may realign the camera at the same spawn in this tick.
+    if (previous != null && same(previous.destination(), to) && same(from, to)) {
+      expected.put(id, previous);
+      return;
+    }
     if (to == null || to.getWorld() != from.getWorld() || to.distanceSquared(from) < 100) return;
     String world = to.getWorld().getName();
     if (!games.contains(world) && !world.equals("world")) return;
@@ -45,11 +50,17 @@ final class MatchTeleports implements Listener {
   @EventHandler(priority = EventPriority.LOWEST)
   public void acknowledge(PlayerFailMoveEvent event) {
     if (event.getFailReason() != PlayerFailMoveEvent.FailReason.MOVED_TOO_QUICKLY) return;
-    Arrival arrival = expected.remove(event.getPlayer().getUniqueId());
+    UUID id = event.getPlayer().getUniqueId();
+    Arrival arrival = expected.get(id);
     if (arrival == null || Bukkit.getCurrentTick() - arrival.tick() > 3) return;
-    // Accept exactly one position echo. Never permit movement away from the server's position.
+    // Multiple identical position/rotation packets may arrive before Paper updates
+    // its tick baseline. Accept only exact echoes, never a step away from the spawn.
     if (same(arrival.destination(), event.getTo())
-        && same(event.getPlayer().getLocation(), event.getTo())) event.setAllowed(true);
+        && same(event.getPlayer().getLocation(), event.getTo())) {
+      event.setAllowed(true);
+    } else {
+      expected.remove(id);
+    }
   }
 
   @EventHandler

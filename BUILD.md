@@ -2,7 +2,7 @@
 
 Use a **new** directory on Linux x86-64 with a glibc-based distribution, Python 3.10+, curl 7.71+ and tar. Allow 5 GiB of free disk space for installation and more for worlds. Leave enough available RAM for Paper, Velocity and up to four Fabric processes. The room pool uses Linux memory availability to decide when to prewarm or retire an idle room.
 
-Run [the single-file installer](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.0/Mengxindao-1.2.0.pyz) with `python3 Mengxindao-1.2.0.pyz`. The alternative `python3 install.py` command fetches the Linux bundle from GitHub at runtime. For a manually downloaded Linux ZIP, extract it first and use `python3 deploy/install.py --accept-eula` only after reading and agreeing to the EULA. Review the Minecraft EULA when prompted. The installer verifies the Linux bundle and downloads Amazon Corretto 17, Paper 1.20.1, Velocity, Fabric and the [pinned dependencies](deploy/lock.json). The servers and some plugins fetch additional libraries on first launch. Keep Internet access available. No system-wide Java install or root access is needed.
+Run [the single-file installer](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1/Mengxindao-1.2.1.pyz) with `python3 Mengxindao-1.2.1.pyz`. The alternative `python3 install.py` command fetches the Linux bundle from GitHub at runtime. For a manually downloaded Linux ZIP, extract it first and use `python3 deploy/install.py --accept-eula` only after reading and agreeing to the EULA. Review the Minecraft EULA when prompted. The installer verifies the Linux bundle and downloads Amazon Corretto 17, Paper 1.20.1, Velocity, Fabric and the [pinned dependencies](deploy/lock.json). The servers and some plugins fetch additional libraries on first launch. Keep Internet access available. No system-wide Java install or root access is needed.
 
 | Option | Effect |
 | --- | --- |
@@ -10,6 +10,7 @@ Run [the single-file installer](https://github.com/5Mr-Liu/mengxindao/releases/d
 | `--port 25565` | Select the proxy port. Reserve local ports 25568–25572, or the same offsets from your chosen port. |
 | `--public` | Listen on all IPv4 interfaces with Minecraft account authentication. Forward the proxy port for TCP and optional UDP. Keep backend ports private. |
 | `--test-offline` | Use an offline proxy on loopback for local testing. Incompatible with `--public`. |
+| `--verify-only` | Verify bundled files and check the pinned download list without launching Minecraft. The Python downloader still fetches the Linux ZIP. |
 | `--install-only` | Prepare the worlds and databases, then exit before starting the network. |
 | `--cache PATH` | Reuse verified downloads outside the server directory. |
 | `--accept-eula` | Use only if you agree to the [Minecraft EULA](https://aka.ms/MinecraftEULA). |
@@ -42,5 +43,7 @@ python3 client/pack.py
 
 - **Server** — Start Paper and Fabric once to populate their libraries and the Fabric intermediary cache. Keep Velocity at `network/gate/velocity.jar`. The compile classpath uses AuthMe 6.0.1, BedWars1058 23.12.2, HungerGames 1.9.1, IridiumSkyblock 4.1.6, PlaceholderAPI 2.12.3, Parties 3.2.14, Plasmo Voice 2.1.17 (Velocity at `network/gate/plugins/PlasmoVoice.jar`) and Vault. The build checks the standalone tools in `compat/` without changing third-party JARs.
 - **Client** — Prepare `v16/` and `v20/` under the dependency directory. Each needs a Fabric intermediary-mapped Minecraft client named `mapped.jar` and its libraries, Fabric Loader, Mixin and ASM in `lib/`. Alternatively, list the libraries in `cp.txt` using the platform classpath separator.
+
+The BedWars compatibility tool defers automatic rejoining until AuthMe login and team restoration. Keep the compatibility tool and the lobby plugin from the same release.
 
 The server build runs the ready and team allocation tests. On Linux, run `python3 network/test_pool.py` and `python3 network/test_prepare.py` to test room management in temporary directories.

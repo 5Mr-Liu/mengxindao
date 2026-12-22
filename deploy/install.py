@@ -3,6 +3,7 @@
 
 import argparse
 import platform
+import re
 import socket
 import tempfile
 from configure import settings, resources
@@ -118,7 +119,27 @@ def bootstrap_fabric(root, env):
     )
 
 
+def verify_package():
+    lock = json.loads((BASE / "lock.json").read_text())
+    archives = json.loads((BASE / "payload.json").read_text())
+    if not lock or "deploy/maps.zip" not in archives:
+        raise RuntimeError("Incomplete release manifests")
+    for name, info in lock.items():
+        if not re.fullmatch(r"[a-f0-9]{64}", info["sha256"]) or not all(
+            u.startswith("https://") for u in [info["url"], *info.get("mirrors", [])]
+        ):
+            raise RuntimeError(f"Invalid dependency entry {name}")
+    for name, h in archives.items():
+        if digest(APP / name) != h:
+            raise RuntimeError(f"Invalid release file {name}")
+    print(f"Verified {len(archives)} bundled files and checked {len(lock)} dependency entries.")
+    return lock, archives
+
+
 def install(args):
+    if args.verify_only:
+        verify_package()
+        return
     root = args.directory.expanduser().resolve()
     if root.exists() and any(root.iterdir()):
         raise FileExistsError(f"Refusing to overwrite {root}. Use an empty directory.")
@@ -155,11 +176,7 @@ def install(args):
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
             host = "0.0.0.0" if args.public and offset == 0 else "127.0.0.1"
             udp.bind((host, args.port + offset))
-    lock = json.loads((BASE / "lock.json").read_text())
-    archives = json.loads((BASE / "payload.json").read_text())
-    for name, h in archives.items():
-        if digest(APP / name) != h:
-            raise RuntimeError(f"Invalid release file {name}")
+    lock, archives = verify_package()
     print("Downloading pinned dependencies", flush=True)
     downloads(lock, cache)
     with tempfile.TemporaryDirectory(prefix=".mx-install-", dir=root.parent) as temp:
@@ -221,6 +238,11 @@ if __name__ == "__main__":
         help="Accept the Minecraft EULA for this installation",
     )
     ap.add_argument("--install-only", action="store_true")
+    ap.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Check bundled files and the dependency list without installing a server",
+    )
     group = ap.add_mutually_exclusive_group()
     group.add_argument(
         "--public", action="store_true", help="Expose the authenticated Velocity proxy"

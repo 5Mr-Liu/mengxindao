@@ -873,6 +873,19 @@ public final class MengXinLobby extends JavaPlugin implements Listener {
             this,
             () -> {
               if (!mayUse(player)) return;
+              // Revalidate the current session and ticket after AuthMe restores inventories.
+              if (Bukkit.getPlayer(player.getUniqueId()) != player) return;
+              if (Bukkit.getPluginManager().isPluginEnabled("BedWars1058")) {
+                var ticket = com.andrei1058.bedwars.arena.ReJoin.getPlayer(player);
+                if (ticket != null && ticket.canReJoin()) {
+                  var arena = ticket.getArena();
+                  if (ticket.reJoin(player)) {
+                    com.andrei1058.bedwars.sidebar.SidebarService.getInstance()
+                        .handleReJoin(arena, player);
+                    return;
+                  }
+                }
+              }
               // The default hub faces +Z. Ignore teleports into active games and
               // Iridium worlds, even if the player joined one immediately after login.
               hubSpawn(player);

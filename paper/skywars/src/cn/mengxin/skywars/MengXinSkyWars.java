@@ -1,6 +1,7 @@
 package cn.mengxin.skywars;
 
 import cn.mengxin.ui.GameUi;
+import cn.mengxin.ui.RoundControls;
 import cn.mengxin.ui.Stats;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -91,6 +92,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
     public State state = State.WAITING;
 
     public final Set<UUID> players = new LinkedHashSet<>();
+    private Set<UUID> round = Set.of();
     public final Set<UUID> spectators = new LinkedHashSet<>();
     public BukkitTask countdownTask;
     public BukkitTask resetTask;
@@ -1143,7 +1145,6 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
       inv.setItem(0, enchanted(Material.IRON_SWORD, Enchantment.DAMAGE_ALL, 1));
       inv.setItem(2, new ItemStack(Material.GOLDEN_APPLE, 1));
     }
-    giveLeaveItem(p, 7);
   }
 
   private ItemStack enchanted(Material m, Enchantment ench, int level) {
@@ -1288,17 +1289,6 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
     return item;
   }
 
-  private void giveLeaveItem(Player p, int slot) {
-    ItemStack item = new ItemStack(Material.BARRIER);
-    ItemMeta meta = item.getItemMeta();
-    if (meta != null) {
-      meta.setDisplayName(GameUi.color("&c✖ 退出游戏 &7(右键)"));
-      meta.setLore(java.util.Collections.singletonList(GameUi.color("&7点击返回大厅")));
-      item.setItemMeta(meta);
-    }
-    p.getInventory().setItem(slot, item);
-  }
-
   private void teleportLobby(Player p) {
     Location l = lobby;
     if (l == null || l.getWorld() == null) return;
@@ -1335,7 +1325,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
     center.setY(a.spawns.get(0).getY() + 14);
     center.setPitch(47);
     p.teleport(center);
-    giveLeaveItem(p, 8);
+    RoundControls.giveExit(p);
     msg(p, P + "&a你正在观战 &c" + ChatColor.stripColor(color(a.mapName)) + "&a，输入 &f/sw leave &a退出。");
   }
 
@@ -1487,7 +1477,10 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
           lines.add("&7补给  &b" + RULES[a.supplyRule]);
         }
         lines.add("");
-        lines.add("&8/leave  &7返回大厅");
+        lines.add(
+            preparing(a)
+                ? "&7右键屏障  &f退出队列"
+                : a.spectators.contains(id) ? "&f/leave  &7退出观战" : "&f/leave  &7返回大厅");
         GameUi.sidebar(p, UI_KEY, "&6&l空岛战争", lines);
         if (a.duo()) showTags(a, p);
         if (!bar.getPlayers().contains(p)) bar.addPlayer(p);
@@ -1585,7 +1578,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
     a.players.add(p.getUniqueId());
     resetPlayer(p);
     stage(a, p, choice);
-    giveLeaveItem(p, 8);
+    RoundControls.giveExit(p);
     openKitGui(p);
     broadcast(
         a,
@@ -1683,6 +1676,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
         broadcast(a, P + "&e只有一队，已自动分队进行对决。");
       }
     }
+    a.round = Set.copyOf(a.players);
     a.state = State.RUNNING;
     a.countdown = 0;
     a.startCount = a.players.size();
@@ -1702,7 +1696,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
     for (int i = 0; i < list.size(); i++) {
       Player p = Bukkit.getPlayer(list.get(i));
       if (p == null) continue;
-      p.closeInventory();
+      RoundControls.finishWaiting(p);
       a.roster.put(p.getUniqueId(), p.getName());
       stats.addGame(p.getUniqueId(), p.getName());
       resetPlayer(p);
@@ -1788,6 +1782,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
               resetPlayer(p);
               if (a.spectators.contains(id)) {
                 p.setGameMode(GameMode.SPECTATOR);
+                RoundControls.giveExit(p);
                 msg(p, P + "&b正在观战队友。&f/sw leave &7提前离开。");
               } else GameUi.clearSidebar(p, UI_KEY);
             });
@@ -1834,6 +1829,7 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
           resetPlayer(p);
           if (mateAlive && a.spectators.contains(id)) {
             p.setGameMode(GameMode.SPECTATOR);
+            RoundControls.giveExit(p);
             for (UUID other : a.players)
               if (allies(a, id, other)) {
                 Player mate = Bukkit.getPlayer(other);
@@ -1927,7 +1923,8 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
                           || e instanceof org.bukkit.entity.Projectile) e.remove();
                   restoreArena(a);
                   a.state = State.WAITING;
-                  broadcast(a, color(P + "&a场地已自动重置，可以再次加入！&f(/sw join " + a.id + ")"));
+                  RoundControls.results(a.round, "sw", a.id);
+                  a.round = Set.of();
                   getLogger().info("空岛战争竞技场 " + a.id + " 已重置为等待状态");
                 },
                 delayTicks);
@@ -2143,9 +2140,10 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
         openKitGui(p);
         return;
       }
-      if (hand != null && hand.getType() == Material.BARRIER && byPlayer(p) != null) {
+      if (RoundControls.isExit(hand)) {
         e.setCancelled(true);
-        leaveArena(p, false);
+        if (spectateArena(p) != null) leaveSpectate(p);
+        else if (preparing(cur)) leaveArena(p, false);
         return;
       }
     }
