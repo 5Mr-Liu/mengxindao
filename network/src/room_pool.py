@@ -128,7 +128,8 @@ def launch(i):
     lines = props.splitlines()
     if (
         "server-ip=127.0.0.1" not in lines
-        or f"server-port={25568+i}" not in lines
+        or f"server-port={int(os.environ.get('MX_PAPER_PORT', '25568')) + i}"
+        not in lines
         or "enable-rcon=false" not in lines
     ):
         raise ValueError(f"Unexpected network settings for {root.name}")

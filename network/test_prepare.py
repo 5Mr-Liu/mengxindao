@@ -27,8 +27,11 @@ with tempfile.TemporaryDirectory() as tmp:
     (src / DATABASE).with_name("game-options-default.json").write_text("{}")
     with closing(sqlite3.connect(src / DATABASE)) as db:
         db.executescript(
-            "PRAGMA user_version=6; CREATE TABLE GamePlayer (id INTEGER);"
-            "INSERT INTO GamePlayer VALUES (1);"
+            "PRAGMA user_version=6;"
+            "CREATE TABLE GameTeam (id TEXT NOT NULL, game_id TEXT NOT NULL, PRIMARY KEY (id, game_id));"
+            "CREATE TABLE GamePlayer (team_id TEXT NOT NULL REFERENCES GameTeam(id) ON DELETE CASCADE,"
+            "game_id TEXT NOT NULL, minecraft_id TEXT NOT NULL, PRIMARY KEY (team_id, game_id, minecraft_id));"
+            "INSERT INTO GamePlayer VALUES ('t','g','p');"
         )
     prepare(root)
     for room in (2, 3, 4):
@@ -38,6 +41,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert f"server-port={25568+room}" in (target / "server.properties").read_text()
         with closing(sqlite3.connect(target / DATABASE)) as db:
             assert db.execute("SELECT count(*) FROM GamePlayer").fetchone() == (0,)
+            assert not db.execute("PRAGMA foreign_key_check").fetchall()
+            assert (
+                len(db.execute("PRAGMA foreign_key_list(GamePlayer)").fetchall()) == 2
+            )
     try:
         prepare(root)
     except FileExistsError:

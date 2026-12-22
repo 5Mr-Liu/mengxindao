@@ -23,6 +23,16 @@ def seed_schema(source, target):
             "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL "
             "AND name NOT LIKE 'sqlite_%' ORDER BY type='table' DESC"
         ):
+            # YAB 2.9.6 references a team by id alone, but its key is scoped to a game.
+            if sql.startswith("CREATE TABLE GamePlayer ("):
+                ref = "team_id TEXT NOT NULL REFERENCES GameTeam(id) ON DELETE CASCADE"
+                primary = "PRIMARY KEY (team_id, game_id, minecraft_id)"
+                if ref in sql and primary in sql:
+                    sql = sql.replace(ref, "team_id TEXT NOT NULL").replace(
+                        primary,
+                        primary
+                        + ", FOREIGN KEY (team_id, game_id) REFERENCES GameTeam(id, game_id) ON DELETE CASCADE",
+                    )
             empty.execute(sql)
         empty.execute("PRAGMA user_version=6")
         if (
@@ -38,7 +48,7 @@ def settings(template, room):
     if not {"server-ip=127.0.0.1", "enable-rcon=false"} <= set(template.splitlines()):
         raise ValueError("Bind Fabric to loopback and disable RCON before cloning")
     for key, value in [
-        ("server-port", 25568 + room),
+        ("server-port", int(os.environ.get("MX_PAPER_PORT", "25568")) + room),
         ("max-players", 8),
         ("view-distance", 5),
         ("simulation-distance", 4),

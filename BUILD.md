@@ -1,34 +1,34 @@
-# Setup and build
+# Installation
 
-Use Java 17 and an existing Minecraft 1.20.1 network. Start with a disposable copy. Keep all backends on loopback and configure Velocity forwarding before allowing players to connect.
+Use a **new** directory on Linux x86-64 with a glibc-based distribution, Python 3.10+, curl 7.71+ and tar. Allow 5 GiB of free disk space for installation and more for worlds. Leave enough available RAM for Paper, Velocity and up to four Fabric processes. The room pool uses Linux memory availability to decide when to prewarm or retire an idle room.
 
-## Server components
+Run `python3 install.py` from the repository or the release. Review the Minecraft EULA when prompted. The installer verifies the Linux bundle and downloads Amazon Corretto 17, Paper 1.20.1, Velocity, Fabric and the [pinned dependencies](deploy/lock.json). The servers and some plugins fetch additional libraries on first launch. Keep Internet access available. No system-wide Java install or root access is needed.
 
-| Release folder | Install in | Required setup |
-| --- | --- | --- |
-| `paper/` | `plugins/` | Paper 1.20.1, AuthMe, DeluxeMenus, IridiumSkyblock and BedWars1058 |
-| `velocity/` | `network/gate/plugins/` | Velocity, ViaVersion and ViaBackwards |
-| `fabric/` | `network/fabric/mods/` | Fabric Loader 0.16.14, Fabric API 0.92.2, Fabric Language Kotlin 1.13.7, FabricProxy-Lite and [Yet Another Minecraft BINGO](https://horrific.dev/bingo/) 2.9.6+mc1.20.1 |
+| Option | Effect |
+| --- | --- |
+| `--directory PATH` | Choose a new or empty server directory. The default is `./mengxindao-server`. |
+| `--port 25565` | Select the proxy port. Reserve local ports 25568–25572, or the same offsets from your chosen port. |
+| `--public` | Listen on all IPv4 interfaces with Minecraft account authentication. Only forward the proxy port. |
+| `--test-offline` | Use an offline proxy on loopback for local testing. Incompatible with `--public`. |
+| `--install-only` | Prepare the worlds and databases, then exit before starting the network. |
+| `--cache PATH` | Reuse verified downloads outside the server directory. |
+| `--accept-eula` | Use only if you agree to the [Minecraft EULA](https://aka.ms/MinecraftEULA). |
 
-Use the Paper directory as the working directory. Install HungerGames, PlaceholderAPI and Vault for the corresponding lobby features. Merge the DeluxeMenus entries from `examples/plugins/` into your own configuration. Replace map IDs for missing arenas. External maps in the menus refer to [NetherGames assets](https://github.com/NetherGamesMC/assets).
+The installer runs Paper and Fabric privately to prepare the worlds and four empty Bingo databases. It generates a new forwarding secret. Keep the server directory and logs private. To retry an interrupted install, use the same cache. Existing installations are never overwritten.
 
-The six sample arenas start disabled. Check their bounds before setting `enabled: true` in `arenas.yml`. An enabled arena restores blocks on startup. The extra SkyWars entries in `examples/optional/` need their own snapshots.
+## Running the network
 
-## Bingo rooms
+Run `./start.sh` in the server directory. Wait for `Mengxindao ready` before connecting. Use `./stop.sh` in a second terminal or press Ctrl+C. Startup logs are under `console/`. For first-time login, follow the AuthMe registration prompt.
 
-1. Register `lobby` on port 25568 and `bingo`, `bingo2`, `bingo3`, `bingo4` on ports 25569–25572 in Velocity. Route new connections to `lobby`.
-2. Initialize the first Fabric room in `network/fabric/`. Bind it to `127.0.0.1`, disable RCON and let Bingo create its database. Stop the room before cloning it.
-3. On Linux, copy `network/src/` into the same layout. Run `python3 network/src/prepare_rooms.py` once to create rooms 2–4. It copies private proxy settings locally and starts each database empty. Keep those directories private.
-4. Start room 1 normally and run `python3 network/src/room_pool.py` to manage rooms 2–4. Paper and Fabric share the local `mx-results` directories.
+The first Bingo room stays up. Rooms 2–4 warm up as memory allows and can also start on demand. To pause background warmup, create an empty `network/pool.pause` file. Remove it to resume.
+
+The installer includes [credited map adaptations](deploy/MAPS.md) and the original arena snapshots. It prepares local compatibility fixes for BedWars1058, IridiumSkyblock, HungerGames and the Bingo spawn tag. Third-party binaries and client artwork are fetched from their upstream distributions.
 
 ## Optional Bingo client
 
-Install Fabric and the matching MengXinBingoUI JAR in the client's `mods/` folder. Obtain the original `bingo-2.9.6+mc1.20.1.jar` separately and keep its filename.
+Install Fabric Loader 0.16.14 for the matching Minecraft version. Copy the **contents** of `clients/1.16.5/` or `clients/1.20.1/` to the matching game profile, preserving the folders. The 1.16.5 profile reads the [Bingo](https://horrific.dev/bingo/) JAR as a resource in `config/mengxin-bingo/`. Do not move it into `mods/`. The 1.20.1 profile runs the mod directly.
 
-- **1.20.1** — Install Bingo and its Fabric dependencies in `mods/`.
-- **1.16.5** — Place the Bingo JAR in `config/mengxin-bingo/` as a resource archive. Keep it out of `mods/`.
-
-## Build from source
+## Manual builds
 
 Use Python 3.10+ and put JDK 17 on PATH. The build reads local dependencies and writes only project JARs to `dist/`.
 

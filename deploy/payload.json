@@ -1,0 +1,17 @@
+{
+  "deploy/maps.zip": "b5719fc2a0cf9c536f257161ab843c745899672bfc8406957058ce010944d445",
+  "dist/client/1.16.5/MengXinBingoUI-1.16.5.jar": "7f6244dfce7e52b8d9ccc2bcf24f04bc346d1b156a99bd0a16d9d7d97244a341",
+  "dist/client/1.20.1/MengXinBingoUI-1.20.1.jar": "939c601e3ec620937b28bc9e512efb23124f83f3f3b0c602b92770de8f95687f",
+  "dist/fabric/MengXinYabBridge.jar": "9dc2a1b1dcadc3a34fd8fd5e7cd5fb52f500ea0db1d7f50b642e231f39ea7bf3",
+  "dist/fabric/MengXinYabClick.jar": "f818f966bee5936755407ecfe590052540f843e6bb72c35d411b9c9de7cfd5de",
+  "dist/fabric/MengXinYabLegacy.jar": "f8c9c6393b9f754a46fc44317cdf9749d347dbb55e0859dfc1a459b847e39837",
+  "dist/fabric/MengXinYabMenu.jar": "bc0d53fa821783672701d6937cc5733bd536db54516d2269fc1ce2deb4125f09",
+  "dist/fabric/MengXinYabScopeFix.jar": "ab608da5d5396f1cef99248312e3034eb27da96ef78262e9f2e3c791a7942c46",
+  "dist/paper/MengXinBeds-1.0.0.jar": "2dd2b3dc3c6af23ec04cfa8bc0f7df50f405f9b4196ea8b03ef550c524139df6",
+  "dist/paper/MengXinBingo-2.0.0.jar": "e07277cd7069d40e937041c2e7bafefbee5efa3bf698dc137b0137da7300c0e4",
+  "dist/paper/MengXinLobby-1.1.1.jar": "8e6760bf406d28eeddbddbded6b0ba40e83c2968a9eef2e935025287867f3896",
+  "dist/paper/MengXinPvP-1.2.1.jar": "f980e51478716f102e2f51deb838c676ea77bd43f3b9386c87a54a4846f75c24",
+  "dist/paper/MengXinSkyWars-1.3.0.jar": "c3dec5ce1fe765e6575f1e8ba08a09d26daf53be40b1eefd83be18669b6c8c3f",
+  "dist/paper/MengXinTntRun-1.2.1.jar": "239bd8d742aa6387dd4369640882d3dc6e1f664f1bf99dff21455d9b43e31cc2",
+  "dist/velocity/MengXinGate.jar": "f622177fa51f565d9021b23c2a61aa7d741b5ea93c536c9b40fc78e2cf623bce"
+}
