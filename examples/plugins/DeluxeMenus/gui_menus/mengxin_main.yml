@@ -2,7 +2,7 @@ open_command:
 - menu
 - cd
 - mengxin
-size: 36
+size: 45
 menu_title: '&8萌新  &3◆  &8游戏大厅'
 update_interval: 1
 items:
@@ -180,9 +180,24 @@ items:
     - '[sound] UI_BUTTON_CLICK 0.45 1.2'
     - '[close]'
     - '[player] mxplay hg join hg1'
+  voice:
+    material: NOTE_BLOCK
+    slot: 38
+    display_name: '&b&l队伍语音  &8·  &f/yy'
+    lore:
+    - '&7好友跨服通话，比赛自动跟随阵营'
+    - '&7按 V 设置按键说话或语音激活'
+    - ''
+    - '&e点击管理频道、收听与麦克风'
+    left_click_commands:
+    - '[close]'
+    - '[player] mxvoice<delay=3>'
+    right_click_commands:
+    - '[close]'
+    - '[player] mxvoice<delay=3>'
   party:
     material: NAME_TAG
-    slot: 30
+    slot: 39
     display_name: '&b好友组队'
     lore:
     - '&7建队  &f/party create 队名'
@@ -203,7 +218,7 @@ items:
     - '[player] mxplay party'
   quit:
     material: BARRIER
-    slot: 32
+    slot: 41
     display_name: '&c关闭'
     lore:
     - '&7右键指南针可再次打开'
@@ -219,16 +234,16 @@ items:
     slots:
     - 0
     - 8
-    - 27
-    - 35
+    - 36
+    - 44
     display_name: ' '
   ribbon:
     material: CYAN_STAINED_GLASS_PANE
     slots:
     - 1
     - 7
-    - 28
-    - 34
+    - 37
+    - 43
     - 9
     - 17
     - 18
@@ -236,7 +251,7 @@ items:
     display_name: ' '
   leaders:
     material: GOLDEN_HELMET
-    slot: 31
+    slot: 40
     display_name: '&6&l胜场榜'
     lore:
     - '&7查看五种玩法的前十名与个人数据'
@@ -253,3 +268,78 @@ items:
     - '[sound] UI_BUTTON_CLICK 0.45 1.2'
     - '[close]'
     - '[player] mxplay ranks sw'
+  arcade_pillars:
+    material: GOLD_BLOCK
+    slot: 29
+    display_name: '&6&l幸运之柱'
+    lore:
+    - '&7天降道具，独占最后一根柱子'
+    - '&e点击查看房间、规则和战绩'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    left_click_commands:
+    - '[close]'
+    - '[player] arcade pillars'
+    right_click_commands:
+    - '[close]'
+    - '[player] arcade pillars'
+  arcade_colors:
+    material: MAGENTA_WOOL
+    slot: 30
+    display_name: '&d&l色块派对'
+    lore:
+    - '&7听节拍，看色卡，地板开始消失'
+    - '&e点击查看房间、规则和战绩'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    left_click_commands:
+    - '[close]'
+    - '[player] arcade colors'
+    right_click_commands:
+    - '[close]'
+    - '[player] arcade colors'
+  arcade_tag:
+    material: TNT_MINECART
+    slot: 31
+    display_name: '&c&lTNT 传炸弹'
+    lore:
+    - '&7倒计时内追击，把炸弹传出去'
+    - '&e点击查看房间、规则和战绩'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    left_click_commands:
+    - '[close]'
+    - '[player] arcade tag'
+    right_click_commands:
+    - '[close]'
+    - '[player] arcade tag'
+  arcade_mystery:
+    material: IRON_SWORD
+    slot: 32
+    display_name: '&5&l密室杀手'
+    lore:
+    - '&7隐藏身份，搜集金锭，追查杀手'
+    - '&e点击查看房间、规则和战绩'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    left_click_commands:
+    - '[close]'
+    - '[player] arcade mystery'
+    right_click_commands:
+    - '[close]'
+    - '[player] arcade mystery'
+  arcade_build:
+    material: BRICKS
+    slot: 33
+    display_name: '&a&l建筑大师'
+    lore:
+    - '&7投票选题，独立创作，巡展评分'
+    - '&e点击查看房间、规则和战绩'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    left_click_commands:
+    - '[close]'
+    - '[player] arcade build'
+    right_click_commands:
+    - '[close]'
+    - '[player] arcade build'

@@ -11,10 +11,10 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ARCHIVE = f"Mengxindao-{VERSION}-linux-x86_64.zip"
 URL = f"https://github.com/5Mr-Liu/mengxindao/releases/download/v{VERSION}/{ARCHIVE}"
-SHA256 = "826ccf7a471d097826bdb91824b4f6d955026aedf55f37a4730bd09496352b83"
+SHA256 = "a5822b27c27328f2fa4506dced6f768912151611540756cbc69a3b428eff3a62"
 
 
 def main():

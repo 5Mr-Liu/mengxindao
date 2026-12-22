@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-PAPER = ("lobby", "bedwars", "bingo", "duels", "skywars", "tnt-run")
+PAPER = ("lobby", "bedwars", "bingo", "duels", "skywars", "tnt-run", "arcade", "voice")
 FABRIC = {
     "bridge": "Bridge",
     "click": "Click",
@@ -89,6 +89,7 @@ def server(root):
     cp = sorted((root / "libraries").rglob("*.jar"))
     for pattern in (
         "AuthMe-*.jar",
+        "Parties-*.jar",
         "bedwars-plugin-*.jar",
         "Hungergames-*.jar",
         "IridiumSkyblock-*.jar",
@@ -115,6 +116,11 @@ def server(root):
         compile_java((ROOT / "compat").glob("*.java"), cp, Path(tmp) / "compat")
     network = root / "network"
     build("velocity", "velocity/MengXinGate.jar", [network / "gate/velocity.jar"])
+    build(
+        "voice-proxy",
+        "velocity/MengXinVoice.jar",
+        [network / "gate/velocity.jar", network / "gate/plugins/PlasmoVoice.jar"],
+    )
     fabric = network / "fabric"
     cp = sorted((fabric / "libraries").rglob("*.jar"))
     cp += sorted((fabric / ".fabric/processedMods").glob("*.jar"))

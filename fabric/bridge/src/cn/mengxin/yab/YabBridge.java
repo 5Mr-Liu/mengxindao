@@ -737,6 +737,7 @@ public final class YabBridge implements DedicatedServerModInitializer {
             votes.isEmpty() ? "§c投票结束整局" : "§e结束投票  " + votes.size() + "/" + electorate.size(),
             "§7点击查看并确认  /mxend",
             "§7全票通过后回宾果准备区，本局不计胜负");
+      put(52, "note_block", "§b队伍语音  §7/yy", "§7等待时可跨服聊天，开局跟随本队", "§e点击打开语音控制");
       if (page != 2) put(51, "gold_ingot", "§6查看得分");
       put(53, "oak_door", "§c返回小游戏大厅", "§7仅自己离开。进行中的房间空置 60 秒后换局");
     }
@@ -759,6 +760,11 @@ public final class YabBridge implements DedicatedServerModInitializer {
           p.method_7346();
           vote(p, state, slot == 21);
         }
+        return;
+      }
+      if (slot == 52) {
+        p.method_7346();
+        send(p, VOICE, "U\topen");
         return;
       }
       if (slot == 46 && (opened == GameState.PREGAME || opened == GameState.PLAYING)) {
@@ -1116,10 +1122,33 @@ public final class YabBridge implements DedicatedServerModInitializer {
     lastPublication = now;
   }
 
+  private static final class_2960 VOICE = new class_2960("mengxin:voice");
+
+  private static void voice(class_3222 p, BingoState state) {
+    UUID u = id(p);
+    String side = "\t宾果等待室";
+    if (state.getPlayersSpectatingIds().contains(u) || p.method_7325()) side = "spec\t宾果 · 观战";
+    else {
+      for (var t : state.getTeams().values())
+        if (onTeam(t, u)) {
+          int index = color(t);
+          side =
+              (state.getState() == GameState.PREGAME ? "wait/" : "team/")
+                  + t.getId()
+                  + "\t宾果 · "
+                  + (index >= 0 ? NAMES[index] : t.getId());
+          break;
+        }
+      if (state.getState() == GameState.PLAYING && side.startsWith("\t")) side = "-\t宾果 · 等待分队";
+    }
+    send(p, VOICE, "S\t\t" + side + "\t");
+  }
+
   private void update(MinecraftServer server) throws IOException {
     var state = resolve(server, BingoState.class);
     if (state == null) return;
     var online = server.method_3760().method_14571();
+    for (var player : online) voice(player, state);
     boolean changed = phase != state.getState() || !Objects.equals(game, state.getGameId());
     phase = state.getState();
     if (phase == GameState.PREGAME && state.isLobbyMode() && (changed || tick % 60 == 0)) {

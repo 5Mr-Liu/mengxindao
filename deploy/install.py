@@ -152,6 +152,9 @@ def install(args):
                     args.port + offset,
                 )
             )
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
+            host = "0.0.0.0" if args.public and offset == 0 else "127.0.0.1"
+            udp.bind((host, args.port + offset))
     lock = json.loads((BASE / "lock.json").read_text())
     archives = json.loads((BASE / "payload.json").read_text())
     for name, h in archives.items():

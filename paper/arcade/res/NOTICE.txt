@@ -1,0 +1,7 @@
+Adapted from NetherGamesMC/assets at 6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a.
+https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+DLS-Oriental by B2DCompany. DLS-Garden, DLS-Spaceport, DLS-Yinyang,
+MM-Mall and MM-Academy by NetherGames. No endorsement is implied.
+Converted to Java Edition with Chunker, removed entities and scripts,
+adjusted lighting and added gameplay structures. See LICENSE-NetherGames.txt.

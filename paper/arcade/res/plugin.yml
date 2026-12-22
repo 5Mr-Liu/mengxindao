@@ -1,0 +1,9 @@
+name: MengXinArcade
+version: 1.0.0
+main: cn.mengxin.arcade.Arcade
+api-version: '1.20'
+softdepend: [AuthMe, MengXinLobby, WorldGuard, Essentials, ViaBackwards]
+commands:
+  arcade:
+    description: Choose an arcade game
+    aliases: [mxarcade]

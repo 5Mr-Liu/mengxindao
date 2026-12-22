@@ -1,6 +1,33 @@
 import json, secrets, shutil, zipfile
 from setup import APP, BASE, copy, put
 import re
+import uuid
+
+
+def voice_settings(root, host, port):
+    # One per installation. Use the same settings across all backends.
+    token = str(uuid.uuid4())
+    server_id = str(uuid.uuid4())
+    for path, is_proxy in (
+        ("network/gate/plugins/plasmovoice", True),
+        ("plugins/PlasmoVoice", False),
+        ("network/fabric/config/plasmovoice/server", False),
+    ):
+        folder = root / path
+        ip = host if is_proxy else "127.0.0.1"
+        ident = "" if is_proxy else f'server_id = "{server_id}"\n'
+        put(
+            folder / "config.toml",
+            ident + f"""default_language = "zh_cn"
+use_crowdin_translations = false
+check_for_updates = false
+[host]
+ip = "{ip}"
+port = {port if is_proxy else 0}
+""",
+        )
+        (folder / "forwarding-secret").write_text(token, encoding="ascii")
+        (folder / "forwarding-secret").chmod(0o600)
 
 
 def settings(root, port, online, public):
@@ -21,6 +48,7 @@ def settings(root, port, online, public):
 """,
     )
     put(gate / "forwarding.secret", secret)
+    voice_settings(root, host, port)
     put(
         gate / "velocity.toml",
         f"""config-version = "2.7"
@@ -135,6 +163,17 @@ database:
     bedwars.join: true
     bedwars.leave: true
     bedwars.party: true
+    parties.user.create: true
+    parties.user.invite: true
+    parties.user.accept: true
+    parties.user.join: true
+    parties.user.deny: true
+    parties.user.info: true
+    parties.user.leave: true
+    parties.user.kick: true
+    parties.user.help: true
+    parties.user.sendmessage: true
+    parties.user.chat: true
     iridiumskyblock.island: true
     iridiumskyblock.create: true
     iridiumskyblock.home: true
@@ -215,6 +254,10 @@ def resources(root, lang):
         if version == "1.20.1":
             api = next((fabric / "mods").glob("fabric-api*.jar"))
             copy(api, base / "mods" / api.name)
+            copy(
+                fabric / "mods/PlasmoVoice.jar",
+                base / "mods/plasmovoice-fabric-1.20.1-2.1.17.jar",
+            )
             copy(bingo, base / "mods" / bingo.name)
         else:
             copy(bingo, base / "config/mengxin-bingo" / bingo.name)

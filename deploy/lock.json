@@ -3,6 +3,14 @@
     "url": "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
     "sha256": "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0"
   },
+  "clients/1.16.5/mods/fabric-api-0.42.0+1.16.jar": {
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/0.42.0%2B1.16/fabric-api-0.42.0%2B1.16.jar",
+    "sha256": "3df8dd503f35aa0ac9fab8ad9f9a369fdfd0b1ab544af19a3d626d948fb4586c"
+  },
+  "clients/1.16.5/mods/plasmovoice-fabric-1.16.5-2.1.17.jar": {
+    "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/gEu4XS1L/plasmovoice-fabric-1.16.5-2.1.17.jar",
+    "sha256": "97b956a449a908118294ca16a600f1e5b49acd4a3f7cf939f20e347726e6ee8b"
+  },
   "jdk.tar.gz": {
     "url": "https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-linux-x64.tar.gz",
     "sha256": "d8a350b5988f58e6186ddc1db584af170e9d56862816d4a578e9570d85307e2c"
@@ -407,6 +415,10 @@
     "url": "https://cdn.modrinth.com/data/8dI2tmqs/versions/XJmDAnj5/FabricProxy-Lite-2.6.0.jar",
     "sha256": "d4719179353d790453061c14b4148994ff431ac57a126555b3009ce9a748d6c7"
   },
+  "network/fabric/mods/PlasmoVoice.jar": {
+    "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/rFDDAPes/plasmovoice-fabric-1.20.1-2.1.17.jar",
+    "sha256": "3c999d235e1c58001a3e8fd8ba46dde6b0d984f3e662806760153f294d9f4d3f"
+  },
   "network/fabric/mods/bingo-2.9.6+mc1.20.1.jar": {
     "url": "https://cdn.modrinth.com/data/mHeNceaH/versions/Ue8XQRKN/bingo-2.9.6+mc1.20.1.jar",
     "sha256": "ccf799626f6464a387631da142c8591adf4380dbeb8a0add3ed25c2b1e4377a4",
@@ -433,6 +445,10 @@
   "network/fabric/mods/spark-1.10.53-fabric.jar": {
     "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/XGW2fviP/spark-1.10.53-fabric.jar",
     "sha256": "00c034e684fa4471b41539dc29a8d39cc6f22eb29b2fa423895efc978a391d2d"
+  },
+  "network/gate/plugins/PlasmoVoice.jar": {
+    "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/Zh4xxdjc/PlasmoVoice-Velocity-2.1.17.jar",
+    "sha256": "063bff5f7b5b1bf9e4a910f1ab4a797992d9a036280206d6abfd52c669550ae6"
   },
   "network/gate/velocity.jar": {
     "url": "https://fill-data.papermc.io/v1/objects/fe53021f3168322cb6cb68f78699866fd098df3c306e4359847a10b0d02689ef/velocity-3.4.0-SNAPSHOT-563.jar",
@@ -552,6 +568,10 @@
   "plugins/PlaceholderAPI-2.12.3.jar": {
     "url": "https://cdn.modrinth.com/data/lKEzGugV/versions/pIvQcXW8/PlaceholderAPI-2.12.3.jar",
     "sha256": "fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437"
+  },
+  "plugins/PlasmoVoice.jar": {
+    "url": "https://cdn.modrinth.com/data/1bZhdhsH/versions/DySKquus/PlasmoVoice-Paper-2.1.17.jar",
+    "sha256": "ac2e7182045c7b1aa6da1afb0bde8fe564051dbbd940d72d4995b562bdc6a612"
   },
   "plugins/Vault.jar": {
     "url": "https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar",

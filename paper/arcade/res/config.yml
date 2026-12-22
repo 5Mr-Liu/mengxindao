@@ -1,0 +1,10 @@
+# Local games use seconds. Changing these values requires a restart.
+limits:
+  pillars: 240
+  colors: 20
+  tag: 35
+  mystery: 240
+  build: 300
+  theme: 15
+  judging: 14
+themes: [灯塔, 树屋, 鲸鱼, 蘑菇小屋, 飞船, 大熊猫, 甜品店, 摩天轮, 月球基地, 雪人, 沙漠绿洲, 热气球, 图书馆, 机器人, 双层巴士, 飞龙, 南瓜马车, 深海水母, 风车, 时光机, 城市天际线, 古桥, 天空花园, 章鱼, 海盗船, 森林车站, 火山, 超级英雄, 樱花祭, 露营, 蜜蜂, 海底世界, 甜甜圈, 生日蛋糕, 钢琴, 缆车, 太空站, 冰雪城堡, 龙舟, 仙人掌]

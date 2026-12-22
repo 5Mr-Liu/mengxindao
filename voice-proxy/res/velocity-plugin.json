@@ -1,0 +1,15 @@
+{
+  "id": "mengxin_voice",
+  "name": "MengXinVoice",
+  "version": "1.0.0",
+  "main": "cn.mengxin.voice.VoiceGate",
+  "authors": [
+    "MengXin"
+  ],
+  "dependencies": [
+    {
+      "id": "plasmovoice",
+      "optional": false
+    }
+  ]
+}

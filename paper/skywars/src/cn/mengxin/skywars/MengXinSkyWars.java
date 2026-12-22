@@ -1074,6 +1074,17 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
   }
 
   // Joining and leaving
+  public String voiceSide(Player p) {
+    Arena a = byPlayer(p);
+    if (a == null) {
+      a = spectateArena(p);
+      return a == null ? "" : "sw/" + a.id + "/spec\t空岛战争 · 观战";
+    }
+    Integer side = a.sides.get(p.getUniqueId());
+    if (!a.duo() || side == null) return "-\t空岛战争 · 单人或待分队";
+    return "sw/" + a.id + "/" + side + "\t空岛战争 · " + GameUi.strip(TEAM_NAME[side]);
+  }
+
   public Arena byPlayer(Player p) {
     for (Arena a : arenas.values()) {
       if (a.players.contains(p.getUniqueId())) return a;
@@ -2736,7 +2747,8 @@ public class MengXinSkyWars extends JavaPlugin implements Listener, CommandExecu
     s.sendMessage(color("&f/sw top [wins|kills|games|kd|streak] &7- 查看排行榜"));
     s.sendMessage(
         color(
-            "&7管理员: &f/sw setlobby | create <id> [名称] | addspawn <id> | clearspawns <id> | setpos1 <id> | setpos2 <id> | enable <id> | disable <id> | del <id> | reload"));
+            "&7管理员: &f/sw setlobby | create <id> [名称] | addspawn <id> | clearspawns <id> | setpos1"
+                + " <id> | setpos2 <id> | enable <id> | disable <id> | del <id> | reload"));
   }
 
   private void msg(CommandSender s, String text) {

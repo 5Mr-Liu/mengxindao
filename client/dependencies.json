@@ -1,0 +1,52 @@
+{
+  "bingo-2.9.6+mc1.20.1.jar": {
+    "hashes": {
+      "sha1": "89d7b08aa1ca8d0dcfc82e9ea4488d61139d1a3e",
+      "sha512": "2635ed0b66808456845f749ead974272cade658f71f0f83ffc6bbe6ecda492bdc2490a63cfae66bb7fd412623c775560aca285c29ba2fbc59f1ab3e44b0abfe0"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/mHeNceaH/versions/Ue8XQRKN/bingo-2.9.6%2Bmc1.20.1.jar"
+    ],
+    "fileSize": 32599728
+  },
+  "fabric-api-0.42.0+1.16.jar": {
+    "hashes": {
+      "sha1": "54970c87bc1cf0bb93df57ec3a0b3bbb67c7ab0c",
+      "sha512": "20defa796ea605fbad3285a7216c3bf8ac88bffbd0eee997c77e49dd6fbcf86631ef4ab75ab571d3d402181d1aa5c2bd945985a5119b411ef014b31c4ee1a5fb"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/P7dR8mSH/versions/0.42.0%2B1.16/fabric-api-0.42.0%2B1.16.jar"
+    ],
+    "fileSize": 1090414
+  },
+  "fabric-api-0.92.2+1.20.1.jar": {
+    "hashes": {
+      "sha1": "625ee015ee426d9b677382a7bb661383d89c0807",
+      "sha512": "a9b461e9e28871002072337adc69e829f5a59c05a39ffe1f6a27df7daff392ac25c8e5a6c01ff340b3eef99cecc42b21c012766a7c87446ca442f9ea1b04aca6"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/P7dR8mSH/versions/P7uGFii0/fabric-api-0.92.2%2B1.20.1.jar"
+    ],
+    "fileSize": 2107289
+  },
+  "plasmovoice-fabric-1.16.5-2.1.17.jar": {
+    "hashes": {
+      "sha1": "c05ac4b1f53ea06e5aa44e35bf93635ffe84863a",
+      "sha512": "5a95ba718c2cc3046039c48646a0f7ae0c43fc054540517bf7a997eecba4e19876ffa28bc22090e8a2a33ae81b824b45720c1408008a8d5a6addf432410c6fbd"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/1bZhdhsH/versions/gEu4XS1L/plasmovoice-fabric-1.16.5-2.1.17.jar"
+    ],
+    "fileSize": 12335242
+  },
+  "plasmovoice-fabric-1.20.1-2.1.17.jar": {
+    "hashes": {
+      "sha1": "d6a2e19c985067895a4be8b21c413d3d130ee55a",
+      "sha512": "33e8768c1997291539e6cc10b4ab7d7b4169680559956e9d9f9aa30e18c09150ac2e2f3e19a9c170e3302e1fd702650c1ee0a89938155c16853a78e90ad79ad2"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/1bZhdhsH/versions/rFDDAPes/plasmovoice-fabric-1.20.1-2.1.17.jar"
+    ],
+    "fileSize": 12354369
+  }
+}

@@ -22,3 +22,11 @@ Mengxindao converted the builds to Java Edition with Chunker, extracted blocks, 
 | [SW-Clockwork](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Skywars/arenas/SW-Clockwork) | Squ1shy1039 |
 | [SW-Mines](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Skywars/arenas/SW-Mines) | Prop11th |
 | [SW-Space](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Skywars/arenas/SW-Space) | Squ1shy1039 |
+| [DLS-Yinyang](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Duels/arenas/DLS-Yinyang) | NetherGames |
+| [DLS-Spaceport](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Duels/arenas/DLS-Spaceport) | NetherGames |
+| [DLS-Garden](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Duels/arenas/DLS-Garden) | NetherGames |
+| [DLS-Oriental](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/Duels/arenas/DLS-Oriental) | B2DCompany |
+| [MM-Academy](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/MurderMystery/arenas/MM-Academy) | NetherGames |
+| [MM-Mall](https://github.com/NetherGamesMC/assets/tree/6fa9c03cc1073e946bfcb903f5e2fddf9cd9e69a/MurderMystery/arenas/MM-Mall) | NetherGames |
+
+The six arcade scenes are embedded in MengXinArcade. The adaptations include suspended pillars, a dance floor, ramps, jump pads, private plots and spawn points. See [the generator](../paper/arcade/maps.py) and [map notices](../paper/arcade/res/NOTICE.txt).
