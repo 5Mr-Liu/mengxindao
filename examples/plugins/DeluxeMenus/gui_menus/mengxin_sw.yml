@@ -1,0 +1,412 @@
+open_command: []
+size: 45
+menu_title: '&8空岛战争  &3◆  &8选择地图'
+update_interval: 1
+items:
+  profile:
+    material: GOLDEN_HELMET
+    slot: 2
+    display_name: '&6&l战绩与排名'
+    lore:
+    - '&7参赛  &f%mxlobby_sw_games%  &8·  &7胜利  &e%mxlobby_sw_wins%'
+    - '&7击杀  &f%mxlobby_sw_kills%  &8·  &7最佳连胜  &f%mxlobby_sw_streak%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks sw'
+  quick:
+    material: ENDER_PEARL
+    slot: 4
+    display_name: '&a&l快速匹配  &8·  &f全部房间'
+    lore:
+    - '%mxlobby_mode_sw%'
+    - '&7优先加入正在等人的房间。'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick sw'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick sw'
+  kit:
+    material: CHEST
+    slot: 6
+    display_name: '&e&l套装预选'
+    lore:
+    - '&7选好下一局的开场装备。'
+    - '&7双人图等待区可右键第 5 格羊毛选队。'
+    - ''
+    - '&e点击选择套装'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw kit'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw kit'
+  match_solo:
+    material: IRON_SWORD
+    slot: 10
+    display_name: '&a十二岛单人  &8·  &f匹配'
+    lore:
+    - '&7单人  /  12 人'
+    - '%mxlobby_mode_solo%'
+    - ''
+    - '&e点击匹配这一组'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick solo'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick solo'
+  sw3:
+    material: SPRUCE_SAPLING
+    slot: 12
+    display_name: '&a&l松庭盆景'
+    lore:
+    - '%mxlobby_room_sw3%'
+    - '&7单人  /  12 人'
+    - '&7开箱搜装，利用地形抢占先机。'
+    - '&8NetherGames  ·  SW-Bonsai'
+    - '&8SrySkill'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw3'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw3'
+  sw4:
+    material: PINK_TULIP
+    slot: 13
+    display_name: '&a&l樱落花瓣'
+    lore:
+    - '%mxlobby_room_sw4%'
+    - '&7单人  /  12 人'
+    - '&7开箱搜装，利用地形抢占先机。'
+    - '&8NetherGames  ·  SW-Petals'
+    - '&8TheLaoring'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw4'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw4'
+  sw5:
+    material: BELL
+    slot: 14
+    display_name: '&a&l云上小镇'
+    lore:
+    - '%mxlobby_room_sw5%'
+    - '&7单人  /  12 人'
+    - '&7开箱搜装，利用地形抢占先机。'
+    - '&8NetherGames  ·  SW-Town'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw5'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw5'
+  sw6:
+    material: CLOCK
+    slot: 15
+    display_name: '&a&l时钟机关'
+    lore:
+    - '%mxlobby_room_sw6%'
+    - '&7单人  /  12 人'
+    - '&7开箱搜装，利用地形抢占先机。'
+    - '&8NetherGames  ·  SW-Clockwork'
+    - '&8Squ1shy1039'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw6'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw6'
+  match_duo:
+    material: CYAN_WOOL
+    slot: 19
+    display_name: '&b双人组队  &8·  &f匹配'
+    lore:
+    - '&7每队 2 人  /  6 队'
+    - '%mxlobby_mode_duo%'
+    - ''
+    - '&e点击匹配这一组'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick duo'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick duo'
+  sw7:
+    material: DIAMOND_PICKAXE
+    slot: 22
+    display_name: '&b&l幽光矿井'
+    lore:
+    - '%mxlobby_room_sw7%'
+    - '&7每队 2 人  /  6 队'
+    - '&7入场后输入 &f/sw team &7选择队伍。'
+    - '&8NetherGames  ·  SW-Mines'
+    - '&8Prop11th'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw7'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw7'
+  sw8:
+    material: END_CRYSTAL
+    slot: 23
+    display_name: '&b&l星际航站'
+    lore:
+    - '%mxlobby_room_sw8%'
+    - '&7每队 2 人  /  6 队'
+    - '&7入场后输入 &f/sw team &7选择队伍。'
+    - '&8NetherGames  ·  SW-Space'
+    - '&8Squ1shy1039'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw8'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw8'
+  match_small:
+    material: FEATHER
+    slot: 28
+    display_name: '&6经典小图  &8·  &f匹配'
+    lore:
+    - '&7单人  /  4 至 6 人'
+    - '%mxlobby_mode_small%'
+    - ''
+    - '&e点击匹配这一组'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick small'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick small'
+  sw1:
+    material: SPRUCE_LOG
+    slot: 31
+    display_name: '&6&l云杉泉庭'
+    lore:
+    - '%mxlobby_room_sw1%'
+    - '&7四座出生岛  &8·  &f4 人单人'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw1'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw1'
+  sw2:
+    material: SANDSTONE
+    slot: 32
+    display_name: '&6&l六岛双峰'
+    lore:
+    - '%mxlobby_room_sw2%'
+    - '&7六座出生岛  &8·  &f6 人单人'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw join sw2'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw spectate sw2'
+  back:
+    material: ARROW
+    slot: 36
+    display_name: '&f返回游戏大厅'
+    lore:
+    - '&7查看其他玩法'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_main'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_main'
+  rules:
+    material: BOOK
+    slot: 38
+    display_name: '&e玩法说明'
+    lore:
+    - '&7登岛搜装，留意投掷物与虚空。'
+    - '&7补给 &f60 秒 &8/ &f120 秒  &8·  &7缩圈 &f150 秒'
+    - '&7开局前输入 &f/sw team &7选择队伍。'
+    - '&7输入 &f/leave &7退出对局。'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+  credits:
+    material: WRITABLE_BOOK
+    slot: 40
+    display_name: '&b地图署名'
+    lore:
+    - '&7NetherGames  &8·  &fCC BY 4.0'
+    - '&7Java 版适配  &8·  &7萌新小游戏服'
+    - ''
+    - '&e点击查看资源和许可链接'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay credits'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay credits'
+  more:
+    material: COMPASS
+    slot: 42
+    display_name: '&b好友与战绩'
+    lore:
+    - '&7个人数据、好友组队与排行榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_more'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_more'
+  close:
+    material: BARRIER
+    slot: 44
+    display_name: '&c关闭'
+    lore: []
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[close]'
+    right_click_commands:
+    - '[close]'
+  ribbon:
+    material: LIME_STAINED_GLASS_PANE
+    display_name: ' '
+    slots:
+    - 1
+    - 7
+    - 9
+    - 17
+    - 18
+    - 26
+    - 27
+    - 35
+    - 37
+    - 43
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    display_name: ' '
+    slots:
+    - 0
+    - 8
+    - 11
+    - 20
+    - 29

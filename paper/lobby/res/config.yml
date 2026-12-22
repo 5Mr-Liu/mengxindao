@@ -1,0 +1,112 @@
+lobby-world: world
+arenas:
+  tntrun:
+    name: 天坑
+    min-x: 196
+    max-x: 220
+    min-z: 196
+    max-z: 220
+  pvp:
+    name: PVP竞技场
+    min-x: 308
+    max-x: 332
+    min-z: 308
+    max-z: 332
+  tntrun2:
+    name: 天坑二图
+    min-x: 396
+    max-x: 416
+    min-z: 196
+    max-z: 216
+  pvp2:
+    name: 掩体竞技场
+    min-x: 396
+    max-x: 416
+    min-z: 308
+    max-z: 332
+npc:
+  enabled: true
+  entries:
+    bingo:
+      world: world
+      x: -4.5
+      y: 100.0
+      z: 3.5
+      yaw: -125.0
+      name: '&d&l宾果'
+      command: mengxin_bingo
+    bedwars:
+      world: world
+      x: -1.5
+      y: 100.0
+      z: 5.5
+      yaw: -158.0
+      name: '&c&l起床战争'
+      command: mengxin_bw
+    ranks:
+      world: world
+      x: 0.5
+      y: 100.0
+      z: 7.5
+      yaw: 180.0
+      name: '&6&l胜场榜'
+      command: ranks
+    skywars:
+      world: world
+      x: 2.5
+      y: 100.0
+      z: 5.5
+      yaw: 158.0
+      name: '&a&l空岛战争'
+      command: mengxin_sw
+    more:
+      world: world
+      x: 5.5
+      y: 100.0
+      z: 3.5
+      yaw: 125.0
+      name: '&b&l个人战绩'
+      command: mengxin_more
+holo:
+  entries:
+    bingo:
+      world: world
+      x: -4.5
+      y: 102.42
+      z: 3.5
+      text: '&e5 × 5'
+    bedwars:
+      world: world
+      x: -1.5
+      y: 102.42
+      z: 5.5
+      text: '{sign:bw}'
+    ranks:
+      world: world
+      x: 0.5
+      y: 102.42
+      z: 7.5
+      text: '&e点击查看'
+    skywars:
+      world: world
+      x: 2.5
+      y: 102.42
+      z: 5.5
+      text: '{sign:sw}'
+    more:
+      world: world
+      x: 5.5
+      y: 102.42
+      z: 3.5
+      text: '&f组队'
+    welcome:
+      world: world
+      x: 0.5
+      y: 103.66
+      z: 7.5
+      text: '&b&l云庭大厅  &8·  &f点击向导选图'
+preload-worlds:
+- hg1
+display:
+  sidebar: true
+  tab: true

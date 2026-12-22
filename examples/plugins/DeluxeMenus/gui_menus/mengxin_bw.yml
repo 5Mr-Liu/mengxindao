@@ -1,0 +1,457 @@
+open_command: []
+size: 45
+menu_title: '&8起床战争  &3◆  &8选择地图'
+update_interval: 1
+items:
+  profile:
+    material: GOLDEN_HELMET
+    slot: 2
+    display_name: '&6&l战绩与排名'
+    lore:
+    - '&7参赛  &f%mxlobby_bw_games%  &8·  &7胜利  &e%mxlobby_bw_wins%'
+    - '&7破床  &f%mxlobby_bw_beds%  &8·  &7最终击杀  &f%mxlobby_bw_finals%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks bw'
+  quick:
+    material: ENDER_PEARL
+    slot: 4
+    display_name: '&a&l快速匹配  &8·  &f全部房间'
+    lore:
+    - '%mxlobby_mode_bw%'
+    - '&7优先加入正在等人的房间。'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw'
+  social:
+    material: NAME_TAG
+    slot: 6
+    display_name: '&b&l组队指南'
+    lore:
+    - '&7和朋友选择同一地图、同色羊毛。'
+    - '&7在等待区右键第 2 格，或输入 &f/bwteam'
+    - '&7开局后靠近商人，右键或输入 &f/bwshop'
+    - ''
+    - '&e点击查看好友队伍指令'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay party'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay party'
+  match_bw4:
+    material: RED_BED
+    slot: 10
+    display_name: '&c四队攻防  &8·  &f匹配'
+    lore:
+    - '&7每队 4 人  /  16 人'
+    - '%mxlobby_mode_bw4%'
+    - ''
+    - '&e点击匹配这一组'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw4'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw4'
+  bw4a:
+    material: LANTERN
+    slot: 12
+    display_name: '&c&l浮世之境'
+    lore:
+    - '%mxlobby_room_bw4a%'
+    - '&7每队 4 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f2'
+    - '&8NetherGames  ·  BW4-Ukiyo'
+    - '&8iPyro15'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw4a'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw4a'
+  bw4b:
+    material: DARK_OAK_STAIRS
+    slot: 13
+    display_name: '&c&l云巅宝塔'
+    lore:
+    - '%mxlobby_room_bw4b%'
+    - '&7每队 4 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f2'
+    - '&8NetherGames  ·  BW4-Pagoda'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw4b'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw4b'
+  bw4c:
+    material: PISTON
+    slot: 14
+    display_name: '&c&l齿轮工坊'
+    lore:
+    - '%mxlobby_room_bw4c%'
+    - '&7每队 4 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f2'
+    - '&8NetherGames  ·  BW4-Gears'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw4c'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw4c'
+  bw4d:
+    material: JUNGLE_SAPLING
+    slot: 15
+    display_name: '&c&l侏罗丛林'
+    lore:
+    - '%mxlobby_room_bw4d%'
+    - '&7每队 4 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f4'
+    - '&8NetherGames  ·  BW4-Jurassic_Jungle'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw4d'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw4d'
+  match_bw8:
+    material: LIGHT_BLUE_BED
+    slot: 19
+    display_name: '&b八队双人  &8·  &f匹配'
+    lore:
+    - '&7每队 2 人  /  16 人'
+    - '%mxlobby_mode_bw8%'
+    - ''
+    - '&e点击匹配这一组'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw8'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw8'
+  bw8a:
+    material: HEART_OF_THE_SEA
+    slot: 21
+    display_name: '&b&l亚特兰蒂斯'
+    lore:
+    - '%mxlobby_room_bw8a%'
+    - '&7每队 2 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f4'
+    - '&8NetherGames  ·  BW8-Atlantis'
+    - '&8CloudySheets, LargeKnome & LukeSk1Walker'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw8a'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw8a'
+  bw8b:
+    material: OAK_BOAT
+    slot: 22
+    display_name: '&b&l乌镇水乡'
+    lore:
+    - '%mxlobby_room_bw8b%'
+    - '&7每队 2 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f2'
+    - '&8NetherGames  ·  BW8-Wuzhen'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw8b'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw8b'
+  bw8c:
+    material: GOLDEN_HELMET
+    slot: 23
+    display_name: '&b&l锦绣王朝'
+    lore:
+    - '%mxlobby_room_bw8c%'
+    - '&7每队 2 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f4'
+    - '&8NetherGames  ·  BW8-Dynasty'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw8c'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw8c'
+  bw8d:
+    material: BLAST_FURNACE
+    slot: 24
+    display_name: '&b&l蒸汽时代'
+    lore:
+    - '%mxlobby_room_bw8d%'
+    - '&7每队 2 人  /  16 人'
+    - '&b钻石点  &f4  &8·  &a绿宝石点  &f4'
+    - '&8NetherGames  ·  BW8-Steampunk'
+    - '&8PROP11TH, ImSweqty'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join bw8d'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate bw8d'
+  match_duel:
+    material: WOODEN_SWORD
+    slot: 28
+    display_name: '&6经典决斗  &8·  &f匹配'
+    lore:
+    - '&7双岛对抗  /  2 人'
+    - '%mxlobby_mode_duel%'
+    - ''
+    - '&e点击匹配这一组'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick duel'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick duel'
+  mengxin1:
+    material: RED_BED
+    slot: 31
+    display_name: '&6&l风港双塔'
+    lore:
+    - '%mxlobby_room_mengxin1%'
+    - '&7两侧争钻  &8·  &f一对一'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join mengxin1'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate mengxin1'
+  mengxin2:
+    material: BLUE_BED
+    slot: 32
+    display_name: '&6&l赤沙神殿'
+    lore:
+    - '%mxlobby_room_mengxin2%'
+    - '&7沙海夺宝  &8·  &f一对一'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw join mengxin2'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw spectate mengxin2'
+  back:
+    material: ARROW
+    slot: 36
+    display_name: '&f返回游戏大厅'
+    lore:
+    - '&7查看其他玩法'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_main'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_main'
+  rules:
+    material: BOOK
+    slot: 38
+    display_name: '&e玩法说明'
+    lore:
+    - '&7保住己方床铺，拆床后淘汰对手。'
+    - '&7收集钻石强化团队，抢绿宝石买装备。'
+    - '&7选队 &f/bwteam  &8·  &7商店 &f/bwshop'
+    - '&7重置中可排队，输入 &f/leave &7取消。'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+  credits:
+    material: WRITABLE_BOOK
+    slot: 40
+    display_name: '&b地图署名'
+    lore:
+    - '&7NetherGames  &8·  &fCC BY 4.0'
+    - '&7Java 版适配  &8·  &7萌新小游戏服'
+    - ''
+    - '&e点击查看资源和许可链接'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay credits'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay credits'
+  more:
+    material: COMPASS
+    slot: 42
+    display_name: '&b好友与战绩'
+    lore:
+    - '&7个人数据、好友组队与排行榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_more'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.3'
+    - '[openguimenu] mengxin_more'
+  close:
+    material: BARRIER
+    slot: 44
+    display_name: '&c关闭'
+    lore: []
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[close]'
+    right_click_commands:
+    - '[close]'
+  ribbon:
+    material: RED_STAINED_GLASS_PANE
+    display_name: ' '
+    slots:
+    - 1
+    - 7
+    - 9
+    - 17
+    - 18
+    - 26
+    - 27
+    - 35
+    - 37
+    - 43
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    display_name: ' '
+    slots:
+    - 0
+    - 8
+    - 11
+    - 20
+    - 29

@@ -1,0 +1,18 @@
+name: MengXinPvP
+version: 1.2.1
+main: cn.mengxin.pvp.MengXinPvP
+api-version: '1.20'
+author: MengXin
+description: One-on-one PvP duels
+commands:
+  pvp:
+    description: Open the duel menu
+    usage: /pvp help
+    aliases: [mxpvp, mxdul]
+permissions:
+  mxpvp.play:
+    description: Join duels
+    default: true
+  mxpvp.admin:
+    description: Manage duel arenas
+    default: op

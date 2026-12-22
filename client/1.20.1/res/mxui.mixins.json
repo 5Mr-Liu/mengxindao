@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "cn.mengxin.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "TickHook",
+    "NetworkHook",
+    "GuiHook",
+    "HandHook",
+    "MapHook",
+    "YabHudHook"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

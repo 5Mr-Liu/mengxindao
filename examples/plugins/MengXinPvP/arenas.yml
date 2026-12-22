@@ -1,0 +1,65 @@
+# Check the world and bounds before enabling an arena. Startup restores its blocks.
+pvp1:
+  map-name: 白石擂台
+  world: world
+  enabled: false
+  pos1:
+    world: world
+    x: 308.0
+    y: 97.0
+    z: 308.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: world
+    x: 332.0
+    y: 110.0
+    z: 332.0
+    yaw: 0.0
+    pitch: 0.0
+  spawnA:
+    world: world
+    x: 313.5
+    y: 101.0
+    z: 320.5
+    yaw: -90.0
+    pitch: 0.0
+  spawnB:
+    world: world
+    x: 327.5
+    y: 101.0
+    z: 320.5
+    yaw: 90.0
+    pitch: 0.0
+pvp2:
+  map-name: 熔铜工坊
+  world: world
+  enabled: false
+  pos1:
+    world: world
+    x: 396.0
+    y: 100.0
+    z: 308.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: world
+    x: 416.0
+    y: 110.0
+    z: 332.0
+    yaw: 0.0
+    pitch: 0.0
+  spawnA:
+    world: world
+    x: 399.5
+    y: 101.0
+    z: 320.5
+    yaw: -90.0
+    pitch: 0.0
+  spawnB:
+    world: world
+    x: 413.5
+    y: 101.0
+    z: 320.5
+    yaw: 90.0
+    pitch: 0.0

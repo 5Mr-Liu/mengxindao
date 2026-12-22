@@ -1,0 +1,19 @@
+name: MengXinBingo
+version: 2.0.0
+main: cn.mengxin.bingo.BingoPortal
+api-version: '1.20'
+author: MengXin
+description: Bingo room selector and score sync
+commands:
+  bingo:
+    description: Open the Bingo menu
+    usage: /bingo help
+    aliases: [mxbingo, mg]
+permissions:
+  mxbingo.play:
+    description: Join Bingo games
+    default: true
+  mxbingo.admin:
+    description: Manage Bingo rooms
+    default: op
+depend: [AuthMe]

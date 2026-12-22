@@ -1,0 +1,255 @@
+open_command:
+- menu
+- cd
+- mengxin
+size: 36
+menu_title: '&8萌新  &3◆  &8游戏大厅'
+update_interval: 1
+items:
+  navigation:
+    material: COMPASS
+    slot: 4
+    display_name: '&b&l云庭大厅  &8·  &f%mxlobby_player%'
+    lore:
+    - '&7当前在线  &a%mxlobby_online% &7/ %mxlobby_limit%'
+    - ''
+    - '&7左键选择地图，右键快速加入。'
+    - '&7输入 &f/leave &7离开当前对局。'
+    - '&7输入 &f/mxplay credits &7查看地图署名。'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+  bw:
+    material: RED_BED
+    slot: 10
+    display_name: '&c&l起床战争'
+    lore:
+    - '&7四队攻防  &8·  &7八队双人  &8·  &7双岛决斗'
+    - '%mxlobby_mode_bw%'
+    - ''
+    - '&e左键 &f选图  &8|  &b右键 &f快速加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_bw'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick bw'
+  sw:
+    material: GRASS_BLOCK
+    slot: 12
+    display_name: '&a&l空岛战争'
+    lore:
+    - '&7十二岛单人  &8·  &7双人组队  &8·  &7经典小图'
+    - '%mxlobby_mode_sw%'
+    - ''
+    - '&e左键 &f选图  &8|  &b右键 &f快速加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_sw'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick sw'
+  pvp:
+    material: DIAMOND_SWORD
+    slot: 14
+    display_name: '&6&l决斗场'
+    lore:
+    - '&71 对 1  &8·  &7四套装备，自选打法'
+    - '%mxlobby_mode_pvp%'
+    - ''
+    - '&e左键 &f选图  &8|  &b右键 &f快速加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_pvp'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick pvp'
+  tntrun:
+    material: TNT
+    slot: 19
+    display_name: '&c&l天坑'
+    lore:
+    - '&7踏过即塌  &8·  &7右键羽毛二段跳'
+    - '%mxlobby_mode_tntrun%'
+    - ''
+    - '&e左键 &f选图  &8|  &b右键 &f快速加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_tr'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick tntrun'
+  bingo:
+    material: MAP
+    slot: 21
+    display_name: '&d&l宾果  &fBINGO'
+    lore:
+    - '&7原模组联机  &8·  &7双版本同局，5×5 对战'
+    - '%mxlobby_mode_bingo%'
+    - ''
+    - '&e左键 &f选择房间  &8|  &b右键 &f快速匹配'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[close]'
+    - '[player] bingo'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] bingo quick'
+  more:
+    material: BOOKSHELF
+    slot: 16
+    display_name: '&b&l个人战绩'
+    lore:
+    - '&7查看场次、胜场、最高连胜'
+    - '&7查看五种玩法的胜场榜'
+    - ''
+    - '&e点击打开'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_more'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_more'
+  island:
+    material: OAK_SAPLING
+    slot: 23
+    display_name: '&a&l空岛生存'
+    lore:
+    - '&7丛林  &8·  &7沙漠  &8·  &7蘑菇'
+    - '&7背包独立，输入 &f/lobby &7保存回厅'
+    - ''
+    - '&e左键 &f管理空岛  &8|  &b右键 &f回岛'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay is'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay is home'
+  hg:
+    material: BOW
+    slot: 25
+    display_name: '&6&l饥饿游戏'
+    lore:
+    - '&7林间遗迹  &8·  &72 至 6 人'
+    - '%mxlobby_room_hg1%'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay hg join hg1'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay hg join hg1'
+  party:
+    material: NAME_TAG
+    slot: 30
+    display_name: '&b好友组队'
+    lore:
+    - '&7建队  &f/party create 队名'
+    - '&7邀请  &f/party invite 玩家'
+    - '&7接受  &f/party accept'
+    - ''
+    - '&e点击查看队伍指令'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay party'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay party'
+  quit:
+    material: BARRIER
+    slot: 32
+    display_name: '&c关闭'
+    lore:
+    - '&7右键指南针可再次打开'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[close]'
+    right_click_commands:
+    - '[close]'
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+    - 0
+    - 8
+    - 27
+    - 35
+    display_name: ' '
+  ribbon:
+    material: CYAN_STAINED_GLASS_PANE
+    slots:
+    - 1
+    - 7
+    - 28
+    - 34
+    - 9
+    - 17
+    - 18
+    - 26
+    display_name: ' '
+  leaders:
+    material: GOLDEN_HELMET
+    slot: 31
+    display_name: '&6&l胜场榜'
+    lore:
+    - '&7查看五种玩法的前十名与个人数据'
+    - ''
+    - '&e左键 &f起床榜  &8|  &b右键 &f空岛榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks bw'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks sw'

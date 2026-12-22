@@ -1,0 +1,151 @@
+open_command: []
+size: 27
+menu_title: '&8萌新  &3◆  &8天坑  &7/  &8选图'
+update_interval: 1
+items:
+  quick:
+    material: ENDER_PEARL
+    slot: 4
+    display_name: '&a&l快速匹配'
+    lore:
+    - '%mxlobby_mode_tntrun%'
+    - '&7优先加入已有玩家的房间'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick tntrun'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick tntrun'
+  tr1:
+    material: SANDSTONE
+    slot: 11
+    display_name: '&b&l金沙环道'
+    lore:
+    - '&7单层跑道，注意外沿'
+    - '%mxlobby_room_tr1%'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun join tr1'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun join tr1'
+  tr2:
+    material: RED_SANDSTONE
+    slot: 15
+    display_name: '&b&l双层裂谷'
+    lore:
+    - '&7上下双层，提前找好落点'
+    - '%mxlobby_room_tr2%'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun join tr2'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun join tr2'
+  rules:
+    material: FEATHER
+    slot: 13
+    display_name: '&e二段跳'
+    lore:
+    - '&7起跳后右键羽毛，再跃一次。'
+    - '&7落到最底层以下就会被淘汰。'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+  stats:
+    material: BOOK
+    slot: 20
+    display_name: '&b个人战绩'
+    lore:
+    - '&7参赛 &f%mxlobby_tnt_games%  &8·  &7胜利 &e%mxlobby_tnt_wins%'
+    - '&7最高连胜 &f%mxlobby_tnt_streak%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun top'
+  top:
+    material: GOLD_INGOT
+    slot: 24
+    display_name: '&6胜场排行榜'
+    lore:
+    - '&7查看该玩法的胜场排名'
+    - ''
+    - '&e点击查看'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun top'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun top'
+  back:
+    material: ARROW
+    slot: 22
+    display_name: '&f返回游戏大厅'
+    lore:
+    - '&7继续选择其他玩法'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+    - 0
+    - 8
+    - 18
+    - 26
+    display_name: ' '
+  ribbon:
+    material: YELLOW_STAINED_GLASS_PANE
+    slots:
+    - 1
+    - 7
+    - 19
+    - 25
+    - 9
+    - 17
+    display_name: ' '

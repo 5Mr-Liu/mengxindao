@@ -1,0 +1,17 @@
+lobby:
+  world: world
+  x: 0.5
+  y: 101.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+countdown-seconds: 45
+min-players: 4
+max-players: 16
+void-world: sw1
+void-fall-distance: 25.0
+# Refill times in seconds. The border closes after the second refill.
+first-refill: 60
+second-refill: 120
+border-start: 150
+match-limit: 240

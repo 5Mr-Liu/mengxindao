@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "mengxin_yab_click",
+  "name": "MengXin YAB Lobby Click",
+  "version": "1.0.2",
+  "environment": "server",
+  "mixins": [
+    "mxyabclick.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabricloader": ">=0.16.9",
+    "yet-another-minecraft-bingo": "=2.9.6+mc1.20.1"
+  },
+  "license": "GPL-3.0-only"
+}

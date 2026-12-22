@@ -1,0 +1,49 @@
+# Check the world and bounds before enabling an arena. Startup restores its blocks.
+sw1:
+  map-name: 云杉泉庭
+  world: sw1
+  enabled: false
+  pos1:
+    world: sw1
+    x: -35.0
+    y: 118.0
+    z: -35.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: sw1
+    x: 35.0
+    y: 149.0
+    z: 35.0
+    yaw: 0.0
+    pitch: 0.0
+  spawns:
+  - sw1,-26.5,131.0,0.5,-90.0,0.0
+  - sw1,26.5,131.0,0.5,90.0,0.0
+  - sw1,0.5,131.0,26.5,180.0,0.0
+  - sw1,0.5,131.0,-26.5,0.0,0.0
+sw2:
+  map-name: 六岛双峰
+  world: sw2
+  enabled: false
+  pos1:
+    world: sw2
+    x: -45.0
+    y: 105.0
+    z: -45.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: sw2
+    x: 45.0
+    y: 149.0
+    z: 45.0
+    yaw: 0.0
+    pitch: 0.0
+  spawns:
+  - sw2,30.5,131.0,0.5,90.0,0.0
+  - sw2,15.5,131.0,26.5,150.0,0.0
+  - sw2,-14.5,131.0,26.5,-150.0,0.0
+  - sw2,-29.5,131.0,0.5,-90.0,0.0
+  - sw2,-14.5,131.0,-25.5,-30.0,0.0
+  - sw2,15.5,131.0,-25.5,30.0,0.0

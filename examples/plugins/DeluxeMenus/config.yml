@@ -1,0 +1,16 @@
+# Merge these entries into the existing gui_menus section.
+gui_menus:
+  mengxin_bingo:
+    file: mengxin_bingo.yml
+  mengxin_bw:
+    file: mengxin_bw.yml
+  mengxin_main:
+    file: mengxin_main.yml
+  mengxin_more:
+    file: mengxin_more.yml
+  mengxin_pvp:
+    file: mengxin_pvp.yml
+  mengxin_sw:
+    file: mengxin_sw.yml
+  mengxin_tr:
+    file: mengxin_tr.yml

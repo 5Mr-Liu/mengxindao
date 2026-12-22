@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "mengxin_yab_legacy",
+  "version": "1.1.0",
+  "name": "MengXin YAB Legacy Lobby",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "cn.mengxin.yab.legacy.LegacyLobby"
+    ]
+  },
+  "depends": {
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "fabricloader": ">=0.16.9",
+    "yet-another-minecraft-bingo": "=2.9.6+mc1.20.1"
+  },
+  "license": "GPL-3.0-only"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "mengxin_gate",
+  "name": "MengXinGate",
+  "version": "1.0.0",
+  "main": "cn.mengxin.network.MengXinGate",
+  "authors": [
+    "MengXin"
+  ]
+}

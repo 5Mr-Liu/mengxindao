@@ -1,0 +1,189 @@
+open_command: []
+size: 27
+menu_title: '&8萌新  &3◆  &8个人战绩与组队'
+update_interval: 1
+items:
+  profile:
+    material: PLAYER_HEAD
+    slot: 4
+    display_name: '&b&l%mxlobby_player%'
+    lore:
+    - '&7在线  &a%mxlobby_online% &7/ %mxlobby_limit%'
+    - ''
+    - '&7左键查看战绩，右键查看胜场榜。'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+  sw:
+    material: GRASS_BLOCK
+    slot: 12
+    display_name: '&a空岛战争'
+    lore:
+    - '&7参赛 &f%mxlobby_sw_games%  &8·  &7胜利 &e%mxlobby_sw_wins%'
+    - '&7最高连胜 &f%mxlobby_sw_streak%  &8·  &7击杀 &f%mxlobby_sw_kills%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay sw stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks sw'
+  pvp:
+    material: IRON_SWORD
+    slot: 13
+    display_name: '&6决斗场'
+    lore:
+    - '&7参赛 &f%mxlobby_pvp_games%  &8·  &7胜利 &e%mxlobby_pvp_wins%'
+    - '&7最高连胜 &f%mxlobby_pvp_streak%  &8·  &7击杀 &f%mxlobby_pvp_kills%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks pvp'
+  tntrun:
+    material: TNT
+    slot: 14
+    display_name: '&c天坑'
+    lore:
+    - '&7参赛 &f%mxlobby_tnt_games%  &8·  &7胜利 &e%mxlobby_tnt_wins%'
+    - '&7最高连胜 &f%mxlobby_tnt_streak%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay tntrun stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks tnt'
+  bingo:
+    material: MAP
+    slot: 15
+    display_name: '&d宾果'
+    lore:
+    - '&7参赛 &f%mxlobby_bingo_games%  &8·  &7胜利 &e%mxlobby_bingo_wins%'
+    - '&7最高连胜 &f%mxlobby_bingo_streak%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bingo stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks bingo'
+  party:
+    material: NAME_TAG
+    slot: 20
+    display_name: '&b好友组队'
+    lore:
+    - '&7建队  &f/party create 队名'
+    - '&7邀请  &f/party invite 玩家'
+    - '&7接受  &f/party accept'
+    - ''
+    - '&e点击查看队伍指令'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay party'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay party'
+  quit:
+    material: BARRIER
+    slot: 24
+    display_name: '&c关闭'
+    lore:
+    - '&7潜行右键指南针可再次打开'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[close]'
+    right_click_commands:
+    - '[close]'
+  back:
+    material: ARROW
+    slot: 22
+    display_name: '&f返回游戏大厅'
+    lore:
+    - '&7继续选择其他玩法'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+    - 0
+    - 8
+    - 18
+    - 26
+    display_name: ' '
+  ribbon:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+    - 1
+    - 7
+    - 19
+    - 25
+    - 9
+    - 17
+    display_name: ' '
+  bw:
+    material: RED_BED
+    slot: 11
+    display_name: '&c起床战争'
+    lore:
+    - '&7参赛 &f%mxlobby_bw_games%  &8·  &7胜利 &e%mxlobby_bw_wins%'
+    - '&7破床 &f%mxlobby_bw_beds%  &8·  &7最终击杀 &f%mxlobby_bw_finals%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bw stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay ranks bw'

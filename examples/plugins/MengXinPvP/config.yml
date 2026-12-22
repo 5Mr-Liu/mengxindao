@@ -1,0 +1,9 @@
+lobby:
+  world: world
+  x: 0.5
+  y: 101.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+countdown-seconds: 5
+players-per-match: 2

@@ -1,0 +1,137 @@
+open_command: []
+size: 27
+menu_title: '&8宾果  &5◆  &8房间入口'
+update_interval: 1
+items:
+  rules:
+    material: MAP
+    slot: 4
+    display_name: '&d&l原模组联机  &8·  &f5×5'
+    lore:
+    - '&71.16.5、1.20.1 同局，四个独立房间'
+    - '&7开局目标以本局设置为准'
+    - '&7房主可在 /mxroom 中切换中途加入'
+    - '&7/ready 准备  /hub 返回  /mxend 投票结束'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+  play:
+    material: CRAFTING_TABLE
+    slot: 11
+    display_name: '&a&l选择房间'
+    lore:
+    - '&f%mxlobby_mode_bingo%'
+    - '&7点击打开选房面板，查看实时状态'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] bingo'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] bingo'
+  watch:
+    material: ENDER_EYE
+    slot: 13
+    display_name: '&b选择观战房间'
+    lore:
+    - '&f%mxlobby_mode_bingo%'
+    - '&7点击打开选房面板，查看实时状态'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] bingo'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] bingo'
+  stats:
+    material: BOOK
+    slot: 15
+    display_name: '&e个人战绩'
+    lore:
+    - '&7参赛 &f%mxlobby_bingo_games%  &8·  &7胜利 &e%mxlobby_bingo_wins%'
+    - '&7最高连胜 &f%mxlobby_bingo_streak%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bingo stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bingo top'
+  next:
+    material: CLOCK
+    slot: 20
+    display_name: '&e再来一局'
+    lore:
+    - '&7结算时输入 &f/bingo next'
+    - '&7可加入下一轮。'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+  top:
+    material: GOLD_INGOT
+    slot: 24
+    display_name: '&6胜场排行榜'
+    lore:
+    - '&7查看该玩法的胜场排名'
+    - ''
+    - '&e点击查看'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bingo top'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay bingo top'
+  back:
+    material: ARROW
+    slot: 22
+    display_name: '&f返回游戏大厅'
+    lore:
+    - '&7继续选择其他玩法'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+    - 0
+    - 8
+    - 18
+    - 26
+    display_name: ' '
+  ribbon:
+    material: MAGENTA_STAINED_GLASS_PANE
+    slots:
+    - 1
+    - 7
+    - 19
+    - 25
+    - 9
+    - 17
+    display_name: ' '

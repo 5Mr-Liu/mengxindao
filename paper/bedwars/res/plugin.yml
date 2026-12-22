@@ -1,0 +1,13 @@
+name: MengXinBeds
+version: 1.0.0
+main: cn.mengxin.beds.MengXinBeds
+api-version: '1.20'
+depend: [BedWars1058]
+description: BedWars1058 team selection and quick shop
+commands:
+  bwteam:
+    description: Pick a team in the waiting room
+    usage: /bwteam
+  bwshop:
+    description: Open the quick shop near a shopkeeper
+    usage: /bwshop

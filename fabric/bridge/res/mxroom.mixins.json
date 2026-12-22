@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.mengxin.yab.menuinput",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "SpectatorMenuMixin",
+    "ReadyBallotMixin",
+    "ConcurrentLoginMixin",
+    "ArrivalSyncMixin",
+    "SupportCacheMixin",
+    "ResourceIndexMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

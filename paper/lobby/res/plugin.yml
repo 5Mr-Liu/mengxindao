@@ -1,0 +1,26 @@
+name: MengXinLobby
+main: cn.mengxin.lobby.MengXinLobby
+version: 1.1.1
+api-version: '1.13'
+author: mengxin
+description: Lobby menus, ready checks, NPCs and rankings
+depend: [IridiumSkyblock, AuthMe, DeluxeMenus]
+softdepend: [PlaceholderAPI, Vault, BedWars1058, HungerGames]
+commands:
+  mxready:
+    aliases: [ready]
+    description: Toggle ready status
+  mxroom:
+    description: View the waiting room
+  mxplay:
+    description: Use the lobby menu
+  lobby:
+    description: Save the SkyBlock inventory and return to the lobby
+    aliases: [hub, spawn]
+  mxlobby:
+    description: Manage the lobby
+    usage: /mxlobby reload
+    permission: mxlobby.admin
+permissions:
+  mxlobby.admin:
+    default: op

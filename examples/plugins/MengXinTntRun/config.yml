@@ -1,0 +1,29 @@
+# MengXin TNT Run
+# Lobby return location
+lobby:
+  world: world
+  x: 0.5
+  y: 100.0625
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+# Countdown in seconds
+countdown-seconds: 30
+# Minimum players
+min-players: 4
+# Arena capacity
+max-players: 20
+# Block removal delay in ticks (20 per second)
+fall-remove-delay-ticks: 6
+
+# Double jump with a feather
+double-jump:
+  enabled: true
+  power: 0.55
+  cooldown-seconds: 3
+
+# Eliminate players five blocks below the last gravel layer.
+elimination-y:
+  tr1: 94
+  tr2: 91

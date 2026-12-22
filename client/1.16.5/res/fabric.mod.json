@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "mengxin_bingo",
+  "version": "2.1.0",
+  "name": "MengXin Bingo UI",
+  "environment": "client",
+  "mixins": [
+    "mxui.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.16.5"
+  },
+  "license": "GPL-3.0-only"
+}

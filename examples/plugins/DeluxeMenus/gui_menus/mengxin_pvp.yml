@@ -1,0 +1,161 @@
+open_command: []
+size: 27
+menu_title: '&8萌新  &3◆  &8决斗场  &7/  &8选图'
+update_interval: 1
+items:
+  quick:
+    material: ENDER_PEARL
+    slot: 4
+    display_name: '&a&l快速匹配'
+    lore:
+    - '%mxlobby_mode_pvp%'
+    - '&7优先加入已有玩家的房间'
+    - ''
+    - '&e点击加入'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick pvp'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay quick pvp'
+  pvp1:
+    material: IRON_SWORD
+    slot: 11
+    display_name: '&b&l白石擂台'
+    lore:
+    - '&7开阔场地，近身较量'
+    - '%mxlobby_room_pvp1%'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp join pvp1'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp spectate pvp1'
+  pvp2:
+    material: SHIELD
+    slot: 15
+    display_name: '&b&l熔铜工坊'
+    lore:
+    - '&7侧翼高台，绕开掩体'
+    - '%mxlobby_room_pvp2%'
+    - ''
+    - '&e左键 &f加入  &8|  &b右键 &f观战'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp join pvp2'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp spectate pvp2'
+  kit:
+    material: CHEST
+    slot: 13
+    display_name: '&e&l套装预选'
+    lore:
+    - '&7选择下一局的装备'
+    - '&7均衡铁装、弓箭大师、狂战士、重装守卫'
+    - ''
+    - '&e点击选择'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp kit'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp kit'
+  stats:
+    material: BOOK
+    slot: 20
+    display_name: '&b个人战绩'
+    lore:
+    - '&7参赛 &f%mxlobby_pvp_games%  &8·  &7胜利 &e%mxlobby_pvp_wins%'
+    - '&7最高连胜 &f%mxlobby_pvp_streak%  &8·  &7击杀 &f%mxlobby_pvp_kills%'
+    - ''
+    - '&e左键 &f战绩  &8|  &b右键 &f胜场榜'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    update: true
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp stats'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp top'
+  top:
+    material: GOLD_INGOT
+    slot: 24
+    display_name: '&6胜场排行榜'
+    lore:
+    - '&7查看该玩法的胜场排名'
+    - ''
+    - '&e点击查看'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp top'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.2'
+    - '[close]'
+    - '[player] mxplay pvp top'
+  back:
+    material: ARROW
+    slot: 22
+    display_name: '&f返回游戏大厅'
+    lore:
+    - '&7继续选择其他玩法'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK 0.45 1.35'
+    - '[openguimenu] mengxin_main'
+  edge:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+    - 0
+    - 8
+    - 18
+    - 26
+    display_name: ' '
+  ribbon:
+    material: ORANGE_STAINED_GLASS_PANE
+    slots:
+    - 1
+    - 7
+    - 19
+    - 25
+    - 9
+    - 17
+    display_name: ' '

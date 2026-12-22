@@ -1,0 +1,51 @@
+# Check the world and bounds before enabling an arena. Startup restores its blocks.
+tr1:
+  map-name: 金沙环道
+  world: world
+  enabled: false
+  spawn:
+    world: world
+    x: 208.5
+    y: 101.0
+    z: 208.5
+    yaw: 0.0
+    pitch: 0.0
+  pos1:
+    world: world
+    x: 196.0
+    y: 100.0
+    z: 196.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: world
+    x: 220.0
+    y: 100.0
+    z: 220.0
+    yaw: 0.0
+    pitch: 0.0
+tr2:
+  map-name: 双层裂谷
+  world: world
+  enabled: false
+  spawn:
+    world: world
+    x: 406.5
+    y: 101.0
+    z: 206.5
+    yaw: 0.0
+    pitch: 0.0
+  pos1:
+    world: world
+    x: 396.0
+    y: 73.0
+    z: 196.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: world
+    x: 416.0
+    y: 101.0
+    z: 216.0
+    yaw: 0.0
+    pitch: 0.0
