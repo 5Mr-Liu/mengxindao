@@ -8,14 +8,15 @@ Minecraft Java 版 1.16.5 和 1.20.1 玩家可在同一大厅组队，参加空�
 
 适用于 Linux x86-64，需要 Python 3.10+、curl 7.71+ 和 tar。建议使用普通用户，在空目录中运行。
 
+下载[单文件安装器](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.1.0/Mengxindao-1.1.0.pyz)，无需解压。将文件放到服务器上，在所在目录执行以下命令。
+
 ```sh
-curl -fLsS https://github.com/5Mr-Liu/mengxindao/releases/download/v1.1.0/install.py -o install.py
-python3 install.py
+python3 Mengxindao-1.1.0.pyz
 ```
 
 阅读并接受 [Minecraft EULA](https://aka.ms/MinecraftEULA) 后，脚本会下载并校验 Java 17、服务端、插件和模组，导入地图并启动服务。首次安装需要联网，请等到出现 `Mengxindao ready`。
 
-- 默认仅监听 `127.0.0.1:25565`，启用正版验证。需要对外开放时，首次安装用 `python3 install.py --public`，只开放代理端口。
+- 默认仅监听 `127.0.0.1:25565`，启用正版验证。需要对外开放时，首次安装用 `python3 Mengxindao-1.1.0.pyz --public`，只开放代理端口。
 - 按 Ctrl+C 停服。下次运行 `./mengxindao-server/start.sh`，也可用 `./mengxindao-server/stop.sh` 停服。
 - 完整 Bingo 界面需要 Fabric 客户端。安装后，将 `mengxindao-server/clients/` 下对应版本目录里的内容合并到客户端游戏目录。
 

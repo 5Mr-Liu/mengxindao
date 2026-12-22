@@ -2,7 +2,7 @@
 
 Use a **new** directory on Linux x86-64 with a glibc-based distribution, Python 3.10+, curl 7.71+ and tar. Allow 5 GiB of free disk space for installation and more for worlds. Leave enough available RAM for Paper, Velocity and up to four Fabric processes. The room pool uses Linux memory availability to decide when to prewarm or retire an idle room.
 
-Run `python3 install.py` from the repository or the release. Review the Minecraft EULA when prompted. The installer verifies the Linux bundle and downloads Amazon Corretto 17, Paper 1.20.1, Velocity, Fabric and the [pinned dependencies](deploy/lock.json). The servers and some plugins fetch additional libraries on first launch. Keep Internet access available. No system-wide Java install or root access is needed.
+Run [the single-file installer](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.1.0/Mengxindao-1.1.0.pyz) with `python3 Mengxindao-1.1.0.pyz`. The alternative `python3 install.py` command fetches the Linux bundle from GitHub at runtime. For a manually downloaded Linux ZIP, extract it first and use `python3 deploy/install.py --accept-eula` only after reading and agreeing to the EULA. Review the Minecraft EULA when prompted. The installer verifies the Linux bundle and downloads Amazon Corretto 17, Paper 1.20.1, Velocity, Fabric and the [pinned dependencies](deploy/lock.json). The servers and some plugins fetch additional libraries on first launch. Keep Internet access available. No system-wide Java install or root access is needed.
 
 | Option | Effect |
 | --- | --- |

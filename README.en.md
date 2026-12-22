@@ -8,14 +8,15 @@ Minecraft Java Edition 1.16.5 and 1.20.1 players share a lobby, SkyWars, BedWars
 
 Use Linux x86-64 with Python 3.10+, curl 7.71+ and tar. Run as a regular user in a new directory.
 
+Download the [single-file installer](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.1.0/Mengxindao-1.1.0.pyz), transfer it to the server and run it without extracting it.
+
 ```sh
-curl -fLsS https://github.com/5Mr-Liu/mengxindao/releases/download/v1.1.0/install.py -o install.py
-python3 install.py
+python3 Mengxindao-1.1.0.pyz
 ```
 
 After you review and accept the [Minecraft EULA](https://aka.ms/MinecraftEULA), the installer downloads and verifies Java 17, the servers, plugins and mods. It imports the arenas and starts the network. Wait for `Mengxindao ready`.
 
-- The default is an authenticated proxy on `127.0.0.1:25565`. To allow remote players, run `python3 install.py --public` on the first install and expose only the proxy port.
+- The default is an authenticated proxy on `127.0.0.1:25565`. To allow remote players, run `python3 Mengxindao-1.1.0.pyz --public` on the first install and expose only the proxy port.
 - Press Ctrl+C to stop. Use `./mengxindao-server/start.sh` to restart or `./mengxindao-server/stop.sh` to stop from another terminal.
 - For the full Bingo UI, install Fabric and merge the contents of the matching folder under `mengxindao-server/clients/` into your game directory.
 
