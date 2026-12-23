@@ -1,0 +1,24 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="22dp">
+        <EditText android:id="@+id/mxd_host"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:maxLength="320" android:singleLine="true"
+            android:hint="@string/mxd_hint" android:inputType="textUri"
+            android:imeOptions="actionDone|flagNoExtractUi" android:importantForAutofill="no" />
+        <RadioGroup android:id="@+id/mxd_choice"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/mxd_modern"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="48dp" android:text="1.20.1" />
+            <RadioButton android:id="@+id/mxd_legacy"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="48dp" android:text="1.16.5" />
+        </RadioGroup>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/mxd_install" android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "mengxindao_local16",
+  "version": "1.0.0",
+  "name": "Mengxindao local profile for FCL",
+  "license": "GPL-3.0-only",
+  "environment": "client",
+  "mixins": ["mxd-local16.mixins.json"],
+  "depends": { "minecraft": "1.16.5", "fabricloader": ">=0.16.0" }
+}

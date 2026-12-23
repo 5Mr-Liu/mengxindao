@@ -25,3 +25,10 @@ kits.yml
 /libraries/
 /plugins/
 /world*/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pepk
+*.pass

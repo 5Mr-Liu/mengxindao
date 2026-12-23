@@ -6,6 +6,14 @@ Minecraft Java 版 1.16.5 和 1.20.1 玩家可在同一大厅组队，参加空�
 
 另有幸运之柱、色块派对、TNT 传炸弹、密室杀手和建筑大师。用大厅指南针或 `/arcade` 进入，所有人点准备后倒计时 5 秒，`/leave` 返回大厅。
 
+## 安卓手机版
+
+[下载萌新岛 FCL（ARM64）](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1-android.1/Mengxindao-FCL-1.2.1-android.1-arm64-v8a.apk) · [模拟器版与源码](https://github.com/5Mr-Liu/mengxindao/releases/tag/v1.2.1-android.1)
+
+适用于 Android 8 及以上的 Java 版玩家，可与原 FCL 共存。首次打开按提示安装运行环境、添加账户，点首页「设置并进服」，填写服务器地址和端口，选择 1.20.1 或 1.16.5。首次会下载游戏和模组，之后点「一键进服」即可。地址保存在本机，可在「地址与版本」里修改。
+
+定制版支持本地账户，不含微软登录所需的应用 ID。需要微软登录时，可用[官方 FCL](https://github.com/FCL-Team/FoldCraftLauncher/releases) 导入下方整合包。手机麦克风尚未实测。
+
 ## 客户端与语音
 
 下载 [1.16.5](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1/Mengxindao-1.16.5-1.2.1.mrpack) · [1.20.1](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1/Mengxindao-1.20.1-1.2.1.mrpack)，用 HMCL 的「安装整合包」导入 `.mrpack`，建议新建独立实例。整合包从 Modrinth 下载 Fabric API、Bingo 和 Plasmo Voice。原版客户端仍可进服游玩。

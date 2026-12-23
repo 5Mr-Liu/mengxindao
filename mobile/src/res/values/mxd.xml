@@ -1,0 +1,15 @@
+<resources>
+    <string name="mxd_title">Mengxindao</string>
+    <string name="mxd_ready">Saved on this phone</string>
+    <string name="mxd_first">Enter your server once</string>
+    <string name="mxd_join">Join server</string>
+    <string name="mxd_setup">Set up server</string>
+    <string name="mxd_settings">Address &amp; version</string>
+    <string name="mxd_hint">Server or host:port</string>
+    <string name="mxd_error">Check the host and port (1–65535)</string>
+    <string name="mxd_save">Save</string>
+    <string name="mxd_connect">Save &amp; join</string>
+    <string name="mxd_account">Add a player account first, then return to Home and tap Join server.</string>
+    <string name="mxd_install">First launch installs Fabric and the modpack. Use Wi-Fi.</string>
+    <string name="mxd_fail">Installation incomplete. Check your network and storage, then retry.</string>
+</resources>

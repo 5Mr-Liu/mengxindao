@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.github.mengxindao.local16",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["LocalProfile"],
+  "injectors": { "defaultRequire": 1 }
+}

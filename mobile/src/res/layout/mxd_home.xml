@@ -1,0 +1,28 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/mxd_panel" android:overScrollMode="ifContentScrolls">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="14dp"
+        android:paddingBottom="3dp">
+        <TextView android:id="@+id/mxd_version"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="12sp" android:letterSpacing="0.08"
+            android:textColor="#85ECD1" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:text="@string/mxd_title"
+            android:textSize="23sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+        <TextView android:id="@+id/mxd_status"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textSize="13sp" android:textColor="#D3ECEF" />
+        <Button android:id="@+id/mxd_play"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:minHeight="48dp"
+            android:backgroundTint="#85ECD1" android:textColor="#103B3B"
+            android:textAllCaps="false" android:textStyle="bold" />
+        <Button android:id="@+id/mxd_change" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:textAllCaps="false" android:textSize="13sp"
+            android:textColor="#D3ECEF" android:text="@string/mxd_settings" />
+    </LinearLayout>
+</ScrollView>

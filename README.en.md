@@ -6,6 +6,14 @@ Minecraft Java Edition 1.16.5 and 1.20.1 players share a lobby, SkyWars, BedWars
 
 Other games include Lucky Pillars, Color Party, TNT Tag, Murder Mystery and Build Battle. Use the lobby compass or `/arcade`. All players must ready up before the five-second countdown. Use `/leave` to return.
 
+## Android
+
+[Download Mengxindao FCL for ARM64](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1-android.1/Mengxindao-FCL-1.2.1-android.1-arm64-v8a.apk) · [Emulator build and source](https://github.com/5Mr-Liu/mengxindao/releases/tag/v1.2.1-android.1)
+
+For Java Edition on Android 8+. Install the runtimes, add an account, then tap **Set up server**. Enter the address and optional port and choose 1.20.1 or 1.16.5. The first launch downloads the game and mods. Later, tap **Join server**. Edit the saved address or switch versions under **Address & version**.
+
+This independent build supports local profiles and ships without a Microsoft OAuth client ID. For Microsoft sign-in, import the packs below in [official FCL](https://github.com/FCL-Team/FoldCraftLauncher/releases). Microphone support on phones remains untested. [Build instructions](mobile/README.md).
+
 ## Client and voice
 
 Download [1.16.5](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1/Mengxindao-1.16.5-1.2.1.mrpack) · [1.20.1](https://github.com/5Mr-Liu/mengxindao/releases/download/v1.2.1/Mengxindao-1.20.1-1.2.1.mrpack) and import the `.mrpack` into a fresh HMCL instance. Fabric API, Bingo and Plasmo Voice download from Modrinth. Vanilla clients can still play without voice.

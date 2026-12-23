@@ -1,0 +1,15 @@
+<resources>
+    <string name="mxd_title">萌新岛</string>
+    <string name="mxd_ready">地址已保存在本机</string>
+    <string name="mxd_first">首次填写服务器地址</string>
+    <string name="mxd_join">一键进服</string>
+    <string name="mxd_setup">设置并进服</string>
+    <string name="mxd_settings">地址与版本</string>
+    <string name="mxd_hint">服务器地址或域名:端口</string>
+    <string name="mxd_error">请检查地址和端口（1–65535）</string>
+    <string name="mxd_save">保存</string>
+    <string name="mxd_connect">保存并进服</string>
+    <string name="mxd_account">请先添加游戏账号，再回到首页点「一键进服」。</string>
+    <string name="mxd_install">首次启动会下载游戏、Fabric 和模组，建议连接 Wi-Fi。</string>
+    <string name="mxd_fail">安装未完成，请检查网络和剩余空间后重试。</string>
+</resources>
